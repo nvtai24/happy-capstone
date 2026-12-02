@@ -4,6 +4,7 @@ Tài nguyên dưới đây nằm trong **public/**. Tệp nguồn của danh m�
 
 | ID | Đường dẫn | Loại | Cảnh | Tỷ lệ và kích thước | Ảnh mẫu | Cách thay |
 | --- | --- | --- | --- | --- | --- | --- |
+| `little-stars-music-box` | `public/assets/audio/little-stars-music-box.mp3` | audio | Mở màn | — · Khoảng 13 giây · mono | Có | Đoạn nhạc hộp demo tự tạo. Có thể thay đường dẫn audio.music bằng nhạc của bạn. |
 | `memory-01` | `public/assets/photos/memories/memory-01.svg` | memory | Kỷ niệm | 4:3 · 1200 × 900 px | Có | Đặt ảnh thật trong public/assets/photos/memories/, sửa src đúng đuôi ảnh, điền caption, đặt placeholder: false và visible: true. |
 | `memory-02` | `public/assets/photos/memories/memory-02.svg` | memory | Kỷ niệm | 4:3 · 1200 × 900 px | Có | Đặt ảnh thật trong public/assets/photos/memories/, sửa src đúng đuôi ảnh, điền caption, đặt placeholder: false và visible: true. |
 | `memory-03` | `public/assets/photos/memories/memory-03.svg` | memory | Kỷ niệm | 4:3 · 1200 × 900 px | Có | Đặt ảnh thật trong public/assets/photos/memories/, sửa src đúng đuôi ảnh, điền caption, đặt placeholder: false và visible: true. |

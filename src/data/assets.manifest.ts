@@ -23,6 +23,11 @@ export const initialMemories: MemoryPhoto[] = Array.from({ length: 30 }, (_, ind
 })
 
 export const assets: AssetEntry[] = [
+  {
+    id: 'little-stars-music-box', path: '/assets/audio/little-stars-music-box.mp3', type: 'audio', scene: 'opening',
+    ratio: '—', dimensions: 'Khoảng 13 giây · mono', placeholder: true,
+    instructions: 'Đoạn nhạc hộp demo tự tạo. Có thể thay đường dẫn audio.music bằng nhạc của bạn.',
+  },
   ...initialMemories.map(({ id, src }): AssetEntry => ({
     id, path: src, type: 'memory', scene: 'memories', ratio: '4:3',
     dimensions: '1200 × 900 px', placeholder: true,

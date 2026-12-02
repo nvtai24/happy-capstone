@@ -1,12 +1,13 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { AudioLines, VolumeOff, CircleHelp, Menu, Sparkles, Volume2, VolumeX, X } from 'lucide-react'
+import { CircleHelp, Menu, Sparkles, X } from 'lucide-react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import OpeningScene from './scenes/OpeningScene'
 import CelebrationScene from './scenes/CelebrationScene'
 import { celebration, scenes } from './data/celebration.config'
 import type { SceneId } from './data/types'
 import { StampArt } from './components/illustrations/TheaterArt'
+import { AudioControls } from './components/AudioControls'
 
 const CozyRestScene = lazy(() => import('./scenes/CozyRestScene'))
 const MemoriesScene = lazy(() => import('./scenes/MemoriesScene'))
@@ -182,12 +183,12 @@ export default function App() {
             {scenes.map(({ id, label }) => <a href={`#${id}`} key={id} aria-current={active === id ? 'location' : undefined} onClick={(event) => { event.preventDefault(); goTo(id) }}>{label}</a>)}
           </nav>
           <div className="header-controls">
-            {hasMusic && <button type="button" className="round-control" aria-label={audioOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'} aria-pressed={audioOn} onClick={() => void toggleAudio()}>{audioOn ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button>}
-            {hasEffects && <button type="button" className="round-control" aria-label={effectsOn ? 'Tắt hiệu ứng âm thanh' : 'Bật hiệu ứng âm thanh'} aria-pressed={effectsOn} onClick={toggleEffects}>{effectsOn ? <AudioLines size={18}/> : <VolumeOff size={18}/>}</button>}
-            {(hasMusic || hasEffects) && <details className="volume-control">
-              <summary className="round-control" aria-label="Chỉnh âm lượng"><Volume2 size={17}/></summary>
-              <label>Âm lượng <input type="range" min="0" max="100" value={volume} onChange={(event) => { const value = Number(event.target.value); setVolume(value); savePreference('volume', value) }}/></label>
-            </details>}
+            {(hasMusic || hasEffects) && <AudioControls
+              music={hasMusic ? { on: audioOn, toggle: () => void toggleAudio() } : undefined}
+              effects={hasEffects ? { on: effectsOn, toggle: toggleEffects } : undefined}
+              volume={volume}
+              onVolumeChange={(value) => { setVolume(value); savePreference('volume', value) }}
+            />}
             <button type="button" className="round-control motion-control" title={systemReduced ? 'Thiết bị đang giảm chuyển động' : motionOff ? 'Bật lại chuyển động' : 'Giảm chuyển động'} aria-label="Giảm chuyển động" aria-pressed={reducedMotion} onClick={() => { const value = !motionOff; setMotionOff(value); savePreference('motion-off', value) }} disabled={systemReduced}><Sparkles size={17}/></button>
             <button type="button" className="round-control nav-toggle" onClick={() => setMenu(!menu)} aria-controls="scene-nav" aria-expanded={menu} aria-label={menu ? 'Đóng mục lục' : 'Mở mục lục'}>{menu ? <X size={19}/> : <Menu size={19}/>}</button>
           </div>

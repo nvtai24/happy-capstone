@@ -35,7 +35,7 @@ export interface SceneProps {
 export interface AssetEntry {
   id: string
   path: string
-  type: 'portrait' | 'memory' | 'finale' | 'character' | 'mascot' | 'illustration' | 'sticker' | 'background'
+  type: 'portrait' | 'memory' | 'finale' | 'character' | 'mascot' | 'illustration' | 'sticker' | 'background' | 'audio'
   scene: SceneId
   ratio: string
   dimensions: string

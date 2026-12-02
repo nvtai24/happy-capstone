@@ -32,7 +32,7 @@ Chỉnh các trường trong `src/data/celebration.config.ts`. Tên minh hoạ v
 - [ ] **Những câu nói đùa riêng** · Nghỉ ngơi · `cozyDialogue` hiện “Ê, bảo vệ xong rồi á!” / “Vậy giờ được ngủ chưa?” / “Đi ăn mừng trước đã!” / “Cho tui nằm thêm năm phút…”. Thay từng câu và giữ thứ tự luân phiên. Tùy chỉnh câu phản ứng trong `friends[0].dialogue` và `friends[1].dialogue`.
 - [ ] **Tùy chỉnh tạo hình nhân vật 1** · Cả truyện và thiệp · `friends.0.characterAsset` hiện "/assets/characters/friend-01.svg". Dùng minh hoạ SVG trong suốt, 240 × 285 đơn vị SVG. Có thể thay đường dẫn để dùng tranh tĩnh hoặc chỉnh các lớp trong `src/components/characters/CharacterArt.tsx` để giữ chuyển động khớp.
 - [ ] **Tùy chỉnh tạo hình nhân vật 2** · Cả truyện và thiệp · `friends.1.characterAsset` hiện "/assets/characters/friend-02.svg". Dùng minh hoạ SVG trong suốt, 240 × 285 đơn vị SVG. Có thể thay đường dẫn để dùng tranh tĩnh hoặc chỉnh các lớp trong `src/components/characters/CharacterArt.tsx` để giữ chuyển động khớp.
-- [ ] **Nhạc nền** · Cả truyện · `audio.music` hiện để trống. Thêm MP3 hoặc Ogg của bạn vào `public/assets/audio/`, điền đường dẫn và bật `presentation.enableAudio`.
+- [ ] **Nhạc nền** · Cả truyện · `audio.music` hiện "/assets/audio/little-stars-music-box.mp3". Thêm MP3 hoặc Ogg của bạn vào `public/assets/audio/`, điền đường dẫn và bật `presentation.enableAudio`.
 - [ ] **Hiệu ứng âm thanh** · Các tương tác có âm thanh · `audio.effects` hiện để trống. Có thể thêm MP3 hoặc Ogg ngắn và bật `presentation.enableAudio`.
 
 ### 30 vị trí ảnh kỷ niệm ban đầu
