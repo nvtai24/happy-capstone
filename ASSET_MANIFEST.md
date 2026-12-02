@@ -5,6 +5,18 @@ Tài nguyên dưới đây nằm trong **public/**. Tệp nguồn của danh m�
 | ID | Đường dẫn | Loại | Cảnh | Tỷ lệ và kích thước | Ảnh mẫu | Cách thay |
 | --- | --- | --- | --- | --- | --- | --- |
 | `little-stars-music-box` | `public/assets/audio/little-stars-music-box.mp3` | audio | Mở màn | — · Khoảng 13 giây · mono | Có | Đoạn nhạc hộp demo tự tạo. Có thể thay đường dẫn audio.music bằng nhạc của bạn. |
+| `effect-spark` | `public/assets/audio/effects/spark.mp3` | audio | Mở màn | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-pop` | `public/assets/audio/effects/pop.mp3` | audio | Mở màn | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-jump` | `public/assets/audio/effects/jump.mp3` | audio | Ăn mừng | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-dance` | `public/assets/audio/effects/dance.mp3` | audio | Ăn mừng | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-shutter` | `public/assets/audio/effects/shutter.mp3` | audio | Ăn mừng | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-clap` | `public/assets/audio/effects/clap.mp3` | audio | Ăn mừng | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-sip` | `public/assets/audio/effects/sip.mp3` | audio | Nghỉ ngơi | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-bite` | `public/assets/audio/effects/bite.mp3` | audio | Nghỉ ngơi | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-sleepy` | `public/assets/audio/effects/sleepy.mp3` | audio | Nghỉ ngơi | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-meow` | `public/assets/audio/effects/meow.mp3` | audio | Nghỉ ngơi | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-paper` | `public/assets/audio/effects/paper.mp3` | audio | Lời chúc | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
+| `effect-fireworks` | `public/assets/audio/effects/fireworks.mp3` | audio | Tạm biệt | — · MP3 mono, dưới 1 giây | — | Hiệu ứng tự tạo. Có thể ghi đè đường dẫn tương ứng trong audio.effects. |
 | `memory-01` | `public/assets/photos/memories/memory-01.svg` | memory | Kỷ niệm | 4:3 · 1200 × 900 px | Có | Đặt ảnh thật trong public/assets/photos/memories/, sửa src đúng đuôi ảnh, điền caption, đặt placeholder: false và visible: true. |
 | `memory-02` | `public/assets/photos/memories/memory-02.svg` | memory | Kỷ niệm | 4:3 · 1200 × 900 px | Có | Đặt ảnh thật trong public/assets/photos/memories/, sửa src đúng đuôi ảnh, điền caption, đặt placeholder: false và visible: true. |
 | `memory-03` | `public/assets/photos/memories/memory-03.svg` | memory | Kỷ niệm | 4:3 · 1200 × 900 px | Có | Đặt ảnh thật trong public/assets/photos/memories/, sửa src đúng đuôi ảnh, điền caption, đặt placeholder: false và visible: true. |

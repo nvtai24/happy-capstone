@@ -9,7 +9,7 @@ import { celebration, displayName } from '../data/celebration.config'
 import type { SceneProps } from '../data/types'
 import { useCartoonActions } from '../hooks/useCartoonActions'
 
-export default function OpeningScene({ active, reducedMotion, goTo }: SceneProps) {
+export default function OpeningScene({ active, reducedMotion, goTo, playSound }: SceneProps) {
   const [opening, setOpening] = useState(false)
   const [speech, setSpeech] = useState('')
   const [look, setLook] = useState({ x: 0, y: 0 })
@@ -41,11 +41,13 @@ export default function OpeningScene({ active, reducedMotion, goTo }: SceneProps
     taps.current += 1
     setSpeech(line)
     const reaction = (['wave', 'jump', 'dance', 'blush', 'walk'] as const)[taps.current % 5]
+    playSound(reaction === 'jump' || reaction === 'dance' ? reaction : 'pop')
     play.play(index === 0 ? reaction : 'idle', index === 1 ? reaction : 'idle', 1450)
     play.later(2900, () => setSpeech(''))
   }
   function reveal() {
     if (opening) return
+    playSound('spark')
     setOpening(true)
     setCatAwake(true)
     setSpeech('')
@@ -60,7 +62,7 @@ export default function OpeningScene({ active, reducedMotion, goTo }: SceneProps
         <h1 id="opening-title">{celebration.openingTitle.split('…')[0]}{celebration.openingTitle.includes('…') ? <><span className="hero-ellipsis">…</span><br/><em>{celebration.openingTitle.slice(celebration.openingTitle.indexOf('…') + 1).trim()}</em></> : null}</h1>
         <svg className="hand-underline" width="220" height="13" viewBox="0 0 220 13" aria-hidden="true"><path d="M3 8Q97-3 214 6M25 11Q122 5 192 10" stroke="#e5ad80" strokeWidth="2.3" fill="none" strokeLinecap="round"/></svg>
         <p>{celebration.openingMessage}</p>
-        <button data-sound-effect className="button button-primary reveal-button" onClick={reveal}><Sparkles size={18}/> Xem điều bất ngờ</button>
+        <button className="button button-primary reveal-button" onClick={reveal}><Sparkles size={18}/> Xem điều bất ngờ</button>
         <a className="open-skip" href="#celebration" onClick={(event) => { event.preventDefault(); goTo('celebration') }}><SkipForward size={15}/> Bỏ qua mở màn</a>
       </div>
       <figure className={`stage-mount ${opening ? 'unveiling' : ''}`} onPointerMove={track} onPointerLeave={() => setLook({x: 0, y: 0})}>
@@ -76,13 +78,13 @@ export default function OpeningScene({ active, reducedMotion, goTo }: SceneProps
             </div>)}
           </div>
           <Curtains/>
-          <Mascot kind="mochi" className="stage-mochi" action={catAwake ? 'wake' : 'sleep'} active={active && !reducedMotion} onClick={interact ? () => setCatAwake(!catAwake) : undefined} label="Đánh thức Mochi"/>
+          <Mascot kind="mochi" className="stage-mochi" action={catAwake ? 'wake' : 'sleep'} active={active && !reducedMotion} onClick={interact ? () => { playSound(catAwake ? 'sleepy' : 'meow'); setCatAwake(!catAwake) } : undefined} label="Đánh thức Mochi"/>
           {speech && <div className="speech stage-speech" role="status">{speech}</div>}
           <svg className="corner-flower" viewBox="0 0 110 105" aria-hidden="true"><Flower x={30} y={37} scale={1.13}/><Flower x={70} y={17} scale={.85} color="#d3b4eb"/><Flower x={67} y={54} scale={.72} color="#ffdfa0"/><Spark x={94} y={34} size={8}/></svg>
         </div>
         <figcaption><span aria-hidden="true">✧</span> Dành riêng cho hai nhân vật chính <span aria-hidden="true">✧</span></figcaption>
         {interact ? (
-          <button type="button" className={`stage-stamp stamp-button ${starBounce ? 'stamp-bounce' : ''}`} aria-label="Chạm ngôi sao Pipi" onAnimationEnd={() => setStarBounce(false)} onClick={() => setStarBounce(true)}><StampArt/></button>
+          <button type="button" className={`stage-stamp stamp-button ${starBounce ? 'stamp-bounce' : ''}`} aria-label="Chạm ngôi sao Pipi" onAnimationEnd={() => setStarBounce(false)} onClick={() => { playSound('spark'); setStarBounce(true) }}><StampArt/></button>
         ) : <span className="stage-stamp"><StampArt/></span>}
       </figure>
     </div>

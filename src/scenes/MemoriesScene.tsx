@@ -31,7 +31,7 @@ function visiblePortraits(preview: boolean) {
     .filter(({ src }) => src.trim())
 }
 
-function IllustratedSpread({ active, reducedMotion }: Pick<SceneProps, 'active' | 'reducedMotion'>) {
+function IllustratedSpread({ active, reducedMotion, playSound }: Pick<SceneProps, 'active' | 'reducedMotion' | 'playSound'>) {
   const [sticker, setSticker] = useState(false)
   const [peek, setPeek] = useState<'strawberry' | 'lavender'>()
   const interactive = celebration.presentation.enableCharacterInteractions
@@ -56,7 +56,7 @@ function IllustratedSpread({ active, reducedMotion }: Pick<SceneProps, 'active' 
                 active={active && !reducedMotion}
                 action={peek === friend.id ? 'wave' : friend.id === 'strawberry' ? 'photo' : 'flowers'}
                 label={displayName(friend)}
-                onClick={interactive ? () => setPeek(peek === friend.id ? undefined : friend.id) : undefined}
+                onClick={interactive ? () => { playSound('pop'); setPeek(peek === friend.id ? undefined : friend.id) } : undefined}
               />
             </div>
           ))}
@@ -75,7 +75,7 @@ function IllustratedSpread({ active, reducedMotion }: Pick<SceneProps, 'active' 
           data-bloom={sticker}
           aria-label={sticker ? 'Khép bông hoa' : 'Làm nở bông hoa'}
           aria-pressed={sticker}
-          onClick={() => setSticker(!sticker)}
+          onClick={() => { playSound(sticker ? 'pop' : 'spark'); setSticker(!sticker) }}
         >
           <Flower2 aria-hidden="true" />
           <Sparkles aria-hidden="true" />
@@ -161,7 +161,7 @@ function PhotoSpread({ photos, preview }: { photos: MemoryPhoto[]; preview: bool
   )
 }
 
-export default function MemoriesScene({ active, reducedMotion }: SceneProps) {
+export default function MemoriesScene({ active, reducedMotion, playSound }: SceneProps) {
   const preview = celebration.presentation.mode === 'development-preview'
   const photos = visibleMemories(preview)
   const portraits = visiblePortraits(preview)
@@ -193,7 +193,7 @@ export default function MemoriesScene({ active, reducedMotion }: SceneProps) {
           </div>
         )}
         {photos.length > 0 ? <PhotoSpread photos={photos} preview={preview} /> : (
-          celebration.presentation.showIllustratedFallbacks && <IllustratedSpread active={active} reducedMotion={reducedMotion} />
+          celebration.presentation.showIllustratedFallbacks && <IllustratedSpread active={active} reducedMotion={reducedMotion} playSound={playSound} />
         )}
       </div>
       <aside className="album-future">
@@ -208,7 +208,7 @@ export default function MemoriesScene({ active, reducedMotion }: SceneProps) {
           active={active && !reducedMotion}
           action={mascotAwake ? 'wake' : 'sleep'}
           label={mascotAwake ? 'Mochi đang thức' : 'Đánh thức mèo Mochi'}
-          onClick={interactive ? () => setMascotAwake(!mascotAwake) : undefined}
+          onClick={interactive ? () => { playSound(mascotAwake ? 'sleepy' : 'meow'); setMascotAwake(!mascotAwake) } : undefined}
         />
       </aside>
     </section>

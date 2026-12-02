@@ -8,6 +8,7 @@ import { celebration, scenes } from './data/celebration.config'
 import type { SceneId } from './data/types'
 import { StampArt } from './components/illustrations/TheaterArt'
 import { AudioControls } from './components/AudioControls'
+import { useSoundEffects } from './hooks/useSoundEffects'
 
 const CozyRestScene = lazy(() => import('./scenes/CozyRestScene'))
 const MemoriesScene = lazy(() => import('./scenes/MemoriesScene'))
@@ -43,21 +44,20 @@ export default function App() {
   const [systemReduced, setSystemReduced] = useState(() => matchMedia(motionPreference).matches)
   const [motionOff, setMotionOff] = useState(() => readPreference('motion-off') === 'true')
   const [audioOn, setAudioOn] = useState(false)
-  const [effectsOn, setEffectsOn] = useState(false)
   const [audioError, setAudioError] = useState(false)
   const [volume, setVolume] = useState(() => {
     const saved = readPreference('volume')
     return saved === null || !Number.isFinite(Number(saved)) ? 36 : Math.max(0, Math.min(100, Number(saved)))
   })
   const audio = useRef<HTMLAudioElement>(null)
-  const effects = useRef<HTMLAudioElement>(null)
   const scrollFrame = useRef<number | undefined>(undefined)
   const readyScenes = useRef(new Set<SceneId>())
   const destination = useRef<{ index: number; instant: boolean } | null>(null)
   const reducedMotion = systemReduced || motionOff
   const flags = celebration.presentation
   const hasMusic = flags.enableAudio && celebration.audio.music
-  const hasEffects = flags.enableAudio && celebration.audio.effects
+  const hasEffects = flags.enableAudio && Object.values(celebration.audio.effects).some(Boolean)
+  const effects = useSoundEffects(celebration.audio.effects, volume, () => setAudioError(true))
 
   useEffect(() => {
     const query = matchMedia(motionPreference)
@@ -131,20 +131,7 @@ export default function App() {
 
   useEffect(() => {
     if (audio.current) audio.current.volume = volume / 100
-    if (effects.current) effects.current.volume = volume / 100
   }, [volume])
-
-  useEffect(() => {
-    if (!effectsOn || !effects.current) return
-    const player = effects.current
-    function play(event: MouseEvent) {
-      if (!(event.target instanceof Element) || !event.target.closest('[data-sound-effect]')) return
-      player.currentTime = 0
-      void player.play().catch(() => setAudioError(true))
-    }
-    document.addEventListener('click', play)
-    return () => document.removeEventListener('click', play)
-  }, [effectsOn])
 
   async function toggleAudio() {
     const player = audio.current
@@ -152,16 +139,6 @@ export default function App() {
     if (!player.paused) { player.pause(); setAudioOn(false); return }
     try { player.volume = volume / 100; await player.play(); setAudioOn(true); setAudioError(false) }
     catch { setAudioOn(false); setAudioError(true) }
-  }
-
-  function toggleEffects() {
-    const value = !effectsOn
-    if (effects.current) {
-      effects.current.volume = volume / 100
-      if (value) void effects.current.play().catch(() => setAudioError(true))
-      else effects.current.pause()
-    }
-    setEffectsOn(value)
   }
 
   useEffect(() => {
@@ -185,7 +162,7 @@ export default function App() {
           <div className="header-controls">
             {(hasMusic || hasEffects) && <AudioControls
               music={hasMusic ? { on: audioOn, toggle: () => void toggleAudio() } : undefined}
-              effects={hasEffects ? { on: effectsOn, toggle: toggleEffects } : undefined}
+              effects={hasEffects ? { on: effects.on, toggle: effects.toggle } : undefined}
               volume={volume}
               onVolumeChange={(value) => { setVolume(value); savePreference('volume', value) }}
             />}
@@ -196,14 +173,13 @@ export default function App() {
         <div className="reading-progress" aria-hidden="true"><span style={{ width: `${(scenes.findIndex(({id}) => id === active) + 1) / scenes.length * 100}%` }}/></div>
       </header>
       {hasMusic && <audio ref={audio} src={celebration.audio.music} preload="none" loop onError={() => setAudioError(true)}/>}
-      {hasEffects && <audio ref={effects} src={celebration.audio.effects} preload="none" onError={() => setAudioError(true)}/>}
       {audioError && <div className="audio-error" role="status"><CircleHelp size={17}/> Âm thanh hiện chưa phát được. <button onClick={() => setAudioError(false)} aria-label="Đóng thông báo"><X size={16}/></button></div>}
       <main id="storybook">
         {scenes.map(({ id }, index) => {
           const Scene = sceneComponents[index]
           return <section className={`story-scene scene-${id} ${active === id ? 'scene-active' : ''}`} id={id} key={id} aria-labelledby={`${id}-title`} tabIndex={-1}>
             {index < mountedThrough ? <Suspense fallback={<LoadingScene/>}>
-              <SceneReady id={id} onReady={onSceneReady}><Scene active={active === id} reducedMotion={reducedMotion} goTo={goTo}/></SceneReady>
+              <SceneReady id={id} onReady={onSceneReady}><Scene active={active === id} reducedMotion={reducedMotion} goTo={goTo} playSound={effects.play}/></SceneReady>
             </Suspense> : <div className="scene-reservation" aria-hidden="true"/>}
           </section>
         })}

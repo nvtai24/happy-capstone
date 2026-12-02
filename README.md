@@ -59,7 +59,8 @@ Cấu hình mặc định là `gift-ready`, `hideUnusedPhotoSlots: true` và `sh
 
 ## Âm thanh và minh họa
 
-- Trang có sẵn một đoạn nhạc hộp demo tự tạo. Mở **Âm thanh** trên thanh đầu trang để bật **Nhạc nền** hoặc kéo thanh **Âm lượng**. Nhạc phát lặp khi bật và trang ghi nhớ mức âm lượng. Để thay nhạc hoặc thêm hiệu ứng, đặt tệp MP3/Ogg vào `public/assets/audio/` rồi cập nhật `audio.music` hoặc `audio.effects`. Đặt `presentation.enableAudio: false` để ẩn nút **Âm thanh**.
+- Mở **Âm thanh** trên thanh đầu trang để bật **Nhạc nền**, bật **Hiệu ứng** hoặc chỉnh **Âm lượng**. Nhạc hộp và hiệu ứng có công tắc riêng. Khi bật hiệu ứng, các nút tương tác phát âm thanh ngắn tương ứng với động tác. Trang ghi nhớ mức âm lượng chung.
+- Để thay nhạc, cập nhật `audio.music`. Để thay từng tiếng, dùng đường dẫn MP3 trong `audio.effects`, chẳng hạn `shutter` cho máy ảnh và `meow` cho Mochi. Tắt toàn bộ hiệu ứng bằng `audio.effects: {}` hoặc ẩn bảng âm thanh bằng `presentation.enableAudio: false`.
 - `friends[n].characterAsset` có thể trỏ đến SVG trong suốt của bạn cho tranh tĩnh. Để đổi hình dáng và giữ các động tác, chỉnh `src/components/characters/CharacterArt.tsx` cùng bản SVG trong `public/assets/characters/` dùng trên thiệp. Cần giữ tỷ lệ 240 × 285 và các nhóm chuyển động.
 - Đổi các màu ở `theme` cho những thành phần dùng biến chủ đề. Họa tiết SVG có bảng màu riêng để tạo sắc độ.
 

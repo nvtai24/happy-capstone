@@ -90,7 +90,7 @@ function FinalePhoto() {
   )
 }
 
-export default function FinaleScene({ active, reducedMotion, goTo }: SceneProps) {
+export default function FinaleScene({ active, reducedMotion, goTo, playSound }: SceneProps) {
   const [night, setNight] = useState(false)
   const [firework, setFirework] = useState(0)
   const [celebrating, setCelebrating] = useState(false)
@@ -125,6 +125,7 @@ export default function FinaleScene({ active, reducedMotion, goTo }: SceneProps)
   }, [waving])
 
   function celebrate() {
+    playSound('fireworks')
     setNight(true)
     setFirework((previous) => previous + 1)
     setCelebrating(true)
@@ -160,7 +161,7 @@ export default function FinaleScene({ active, reducedMotion, goTo }: SceneProps)
             <button
               type="button"
               className="finale-moon"
-              onClick={() => setMoonSmile((previous) => !previous)}
+              onClick={() => { playSound('spark'); setMoonSmile((previous) => !previous) }}
               aria-pressed={moonSmile}
               aria-label="Mỉm cười cùng mặt trăng"
             >
@@ -187,7 +188,7 @@ export default function FinaleScene({ active, reducedMotion, goTo }: SceneProps)
                 look={{ x: friend.id === 'strawberry' ? 1 : -1, y: -1 }}
                 active={active && !reducedMotion}
                 label={'Vẫy tay cùng ' + displayName(friend)}
-                onClick={interactions ? () => setWaving(friend.id) : undefined}
+                onClick={interactions ? () => { playSound('pop'); setWaving(friend.id) } : undefined}
               />
             ))}
             <img className="finale-bouquet finale-bouquet--first" src="/assets/illustrations/finale/bouquet.svg" alt="" loading="lazy" />

@@ -26,10 +26,11 @@ function EnvelopeIllustration({ lavender }: { lavender: boolean }) {
   )
 }
 
-function LetterDialog({ friend, reducedMotion, onClose }: {
+function LetterDialog({ friend, reducedMotion, onClose, onReplay }: {
   friend: FriendProfile
   reducedMotion: boolean
   onClose: () => void
+  onReplay: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [skip, setSkip] = useState(reducedMotion)
@@ -44,6 +45,7 @@ function LetterDialog({ friend, reducedMotion, onClose }: {
   }, [])
 
   function readAgain() {
+    onReplay()
     setSkip(reducedMotion)
     setReplay((previous) => previous + 1)
     if (dialog.current) dialog.current.scrollTop = 0
@@ -96,12 +98,13 @@ function LetterDialog({ friend, reducedMotion, onClose }: {
   )
 }
 
-export default function LettersScene({ active, reducedMotion }: SceneProps) {
+export default function LettersScene({ active, reducedMotion, playSound }: SceneProps) {
   const [selected, setSelected] = useState<FriendProfile | null>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
   const interactions = celebration.presentation.enableCharacterInteractions
 
   function openLetter(friend: FriendProfile, button?: HTMLButtonElement) {
+    playSound('paper')
     opener.current = button ?? (document.activeElement instanceof HTMLButtonElement ? document.activeElement : null)
     setSelected(friend)
   }
@@ -169,7 +172,7 @@ export default function LettersScene({ active, reducedMotion }: SceneProps) {
           active={active && !reducedMotion}
         />
       </div>
-      {selected && <LetterDialog friend={selected} reducedMotion={reducedMotion} onClose={closeLetter} />}
+      {selected && <LetterDialog friend={selected} reducedMotion={reducedMotion} onClose={closeLetter} onReplay={() => playSound('paper')} />}
     </div>
   )
 }

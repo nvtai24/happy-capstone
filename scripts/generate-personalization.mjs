@@ -60,7 +60,7 @@ try {
       return check('Tùy chỉnh tạo hình nhân vật ' + (index + 1), 'friends.' + index + '.characterAsset', friend.characterAsset, 'Cả truyện và thiệp', 'Dùng minh hoạ SVG trong suốt, ' + asset.dimensions + '. Có thể thay đường dẫn để dùng tranh tĩnh hoặc chỉnh các lớp trong ' + code('src/components/characters/CharacterArt.tsx') + ' để giữ chuyển động khớp.')
     }),
     cfg('Nhạc nền', 'audio.music', 'Cả truyện', 'Thêm MP3 hoặc Ogg của bạn vào ' + code('public/assets/audio/') + ', điền đường dẫn và bật ' + code('presentation.enableAudio') + '.'),
-    cfg('Hiệu ứng âm thanh', 'audio.effects', 'Các tương tác có âm thanh', 'Có thể thêm MP3 hoặc Ogg ngắn và bật ' + code('presentation.enableAudio') + '.'),
+    '- [ ] **Hiệu ứng âm thanh** · Các cảnh tương tác · ' + code('audio.effects') + ' dùng ' + Object.keys(config.audio.effects).length + ' đoạn MP3 tự tạo. Thay đường dẫn theo từng hành động hoặc đặt ' + code('audio.effects: {}') + ' để tắt.',
     '',
     '### 30 vị trí ảnh kỷ niệm ban đầu',
     '',

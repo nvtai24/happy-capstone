@@ -19,4 +19,4 @@
 
 ## Trước khi gửi tặng
 
-Tên, thư, hội thoại và chữ ký hiện vẫn là nội dung mẫu. Ảnh thật, ngày chúc mừng và hiệu ứng âm thanh để trống. Nhạc nền dùng đoạn nhạc hộp demo tự tạo và phát khi khách bấm bật. Website được chuẩn bị để triển khai tĩnh và chưa có liên kết công khai. Kiểm tra điện thoại dùng giả lập Chromium, chưa chạy trên thiết bị thật hoặc trình duyệt nhúng trong ứng dụng nhắn tin.
+Tên, thư, hội thoại và chữ ký hiện vẫn là nội dung mẫu. Ảnh thật và ngày chúc mừng để trống. Nhạc nền dùng đoạn nhạc hộp demo tự tạo. Có 12 hiệu ứng ngắn cho tương tác, với công tắc riêng. Website được chuẩn bị để triển khai tĩnh và chưa có liên kết công khai. Kiểm tra điện thoại dùng giả lập Chromium, chưa chạy trên thiết bị thật hoặc trình duyệt nhúng trong ứng dụng nhắn tin.

@@ -26,10 +26,13 @@ export interface MemoryPhoto {
 }
 
 export type SceneId = 'opening' | 'celebration' | 'cozy' | 'memories' | 'letters' | 'finale'
+export type SoundCue = 'spark' | 'pop' | 'jump' | 'dance' | 'shutter' | 'clap' | 'sip' | 'bite' | 'sleepy' | 'meow' | 'paper' | 'fireworks'
+
 export interface SceneProps {
   active: boolean
   reducedMotion: boolean
   goTo: (scene: SceneId) => void
+  playSound: (cue: SoundCue) => void
 }
 
 export interface AssetEntry {

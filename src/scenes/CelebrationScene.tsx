@@ -14,7 +14,7 @@ function Portrait({ friend }: { friend: FriendProfile }) {
   return path && !broken ? <img className="friend-portrait" src={path} loading="lazy" onError={() => setBroken(true)} alt={displayName(friend)}/> : null
 }
 
-export default function CelebrationScene({ active, reducedMotion }: SceneProps) {
+export default function CelebrationScene({ active, reducedMotion, playSound }: SceneProps) {
   const { friends, sharedMessage, presentation } = celebration
   const [sequence, setSequence] = useState('idle')
   const [replay, setReplay] = useState(0)
@@ -32,7 +32,7 @@ export default function CelebrationScene({ active, reducedMotion }: SceneProps) 
       colors: Object.values(celebration.theme).slice(0, 7), origin: { y: .65 }, disableForReducedMotion: true,
     }))
   }
-  function run() {
+  function run(withSound = false) {
     play.clear()
     window.clearTimeout(cardTimer.current)
     setFlash(false)
@@ -41,6 +41,7 @@ export default function CelebrationScene({ active, reducedMotion }: SceneProps) 
     setSequence('running')
     setReplay((value) => value + 1)
     if (reducedMotion) {
+      if (withSound) playSound('clap')
       play.pose('flowers')
       setSequence('bouquets')
       setImpact(true)
@@ -49,8 +50,8 @@ export default function CelebrationScene({ active, reducedMotion }: SceneProps) 
     }
     play.pose('run')
     play.later(670, () => { setSequence('meeting'); play.pose('high-five') })
-    play.later(1090, () => { setImpact(true); setSequence('snap') })
-    play.later(1490, () => { setSequence('jumping'); play.pose('jump'); confetti() })
+    play.later(1090, () => { if (withSound) playSound('clap'); setImpact(true); setSequence('snap') })
+    play.later(1490, () => { if (withSound) playSound('jump'); setSequence('jumping'); play.pose('jump'); confetti() })
     play.later(2210, () => { setImpact(false); setSequence('bouquets'); play.pose('flowers') })
     play.later(4510, () => { setSequence('idle'); play.pose('idle') })
   }
@@ -69,6 +70,7 @@ export default function CelebrationScene({ active, reducedMotion }: SceneProps) 
     return () => window.clearTimeout(cardTimer.current)
   }, [active])
   function photo() {
+    playSound('shutter')
     setSequence('idle')
     setImpact(false)
     setTalk('')
@@ -81,12 +83,14 @@ export default function CelebrationScene({ active, reducedMotion }: SceneProps) 
     }, reducedMotion ? 0 : 260)
   }
   function dance() {
+    playSound('dance')
     setSequence('idle')
     setImpact(false)
     setTalk('')
     play.play('dance', 'dance', 2600)
   }
   function say(index: number) {
+    playSound('pop')
     setSequence('idle')
     setImpact(false)
     const lines = friends[index].dialogue
@@ -125,9 +129,9 @@ export default function CelebrationScene({ active, reducedMotion }: SceneProps) 
         setImpact(false)
         setSequence('bouquets')
       }}><SkipForward size={17}/></button>}
-      <button data-sound-effect className="button button-primary" onClick={run}><PartyPopper size={17}/> Ăn mừng thêm lần nữa!</button>
+      <button className="button button-primary" onClick={() => run(true)}><PartyPopper size={17}/> Ăn mừng thêm lần nữa!</button>
       <button className="button button-quiet" onClick={dance}><Music2 size={17}/> Cho hai bạn nhảy một điệu!</button>
-      <button data-sound-effect className="button button-quiet" onClick={photo}><Camera size={17}/> Chụp một tấm kỷ niệm!</button>
+      <button className="button button-quiet" onClick={photo}><Camera size={17}/> Chụp một tấm kỷ niệm!</button>
     </div>
     <dialog className="polaroid-dialog" ref={dialog} aria-labelledby="polaroid-title" onClick={(event) => { if (event.target === dialog.current) dialog.current?.close() }}>
       <div className="polaroid-sheet">

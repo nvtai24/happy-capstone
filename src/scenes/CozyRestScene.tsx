@@ -66,7 +66,7 @@ function SnackArt({ cake }: { cake?: boolean }) {
   </svg>
 }
 
-export default function CozyRestScene({ active, reducedMotion }: SceneProps) {
+export default function CozyRestScene({ active, reducedMotion, playSound }: SceneProps) {
   const play = useCartoonActions(active, reducedMotion)
   const [line, setLine] = useState(-1)
   const introduced = useRef(false)
@@ -96,10 +96,15 @@ export default function CozyRestScene({ active, reducedMotion }: SceneProps) {
     return () => timers.forEach(window.clearTimeout)
   }, [dialogueRun, active])
   function act(first: CharacterAction, second: CharacterAction) {
+    playSound(first === 'drink' ? 'sip' : first === 'eat' ? 'bite' : second === 'sleep' ? 'sleepy' : 'pop')
     setDialogueRun(0)
     setTalk('')
     setLine(-1)
     play.play(first, second, 2300)
+  }
+  function toggleBloom() {
+    playSound(bloom ? 'pop' : 'spark')
+    setBloom(!bloom)
   }
   function quip(index: 0 | 1) {
     act(index === 0 ? 'blush' : 'sit', index === 1 ? 'blush' : 'sit')
@@ -119,23 +124,23 @@ export default function CozyRestScene({ active, reducedMotion }: SceneProps) {
       <div className="living-cast">
         {celebration.friends.map((friend, index) => <Character key={friend.id} animationKey={play.moment} kind={friend.id} outfit="cozy" action={play.actions[index] === 'idle' ? 'sit' : play.actions[index]} active={active && !reducedMotion} onClick={interact ? () => quip(index as 0 | 1) : undefined} label={displayName(friend)}/>)}
       </div>
-      <Mascot kind="mochi" className="living-mochi" action={catAwake ? 'wake' : 'sleep'} active={active && !reducedMotion} onClick={interact ? () => setCatAwake(!catAwake) : undefined} label="Đánh thức Mochi"/>
+      <Mascot kind="mochi" className="living-mochi" action={catAwake ? 'wake' : 'sleep'} active={active && !reducedMotion} onClick={interact ? () => { playSound(catAwake ? 'sleepy' : 'meow'); setCatAwake(!catAwake) } : undefined} label="Đánh thức Mochi"/>
       <Mascot kind="momo" className="living-momo" active={active && !reducedMotion}/>
       <div className="living-snacks">
         {interact ? <>
-          <button type="button" data-sound-effect aria-label="Chạm vào ly trà sữa" onClick={() => act('drink', 'drink')}><SnackArt/></button>
-          <button type="button" data-sound-effect aria-label="Chạm vào lát bánh" onClick={() => act('eat', 'blush')}><SnackArt cake/></button>
+          <button type="button" aria-label="Chạm vào ly trà sữa" onClick={() => act('drink', 'drink')}><SnackArt/></button>
+          <button type="button" aria-label="Chạm vào lát bánh" onClick={() => act('eat', 'blush')}><SnackArt cake/></button>
         </> : <><SnackArt/><SnackArt cake/></>}
       </div>
-      {interact && <button data-sound-effect className={`living-flower ${bloom ? 'is-blooming' : ''}`} onClick={() => setBloom(!bloom)} aria-label="Làm hoa nở" aria-pressed={bloom}><svg viewBox="0 0 75 85" aria-hidden="true"><Flower x={35} y={25} scale={1.05} color={bloom ? '#f298b1' : '#ecc3e3'}/>{bloom && <Spark x={60} y={15} size={8}/>}</svg></button>}
+      {interact && <button className={`living-flower ${bloom ? 'is-blooming' : ''}`} onClick={toggleBloom} aria-label="Làm hoa nở" aria-pressed={bloom}><svg viewBox="0 0 75 85" aria-hidden="true"><Flower x={35} y={25} scale={1.05} color={bloom ? '#f298b1' : '#ecc3e3'}/>{bloom && <Spark x={60} y={15} size={8}/>}</svg></button>}
       {talk && <div role="status" className={`speech cozy-speech ${line % 2 ? 'speaker-right' : ''}`}>{talk}</div>}
     </div>
     <div className="scene-buttons">
       <button className="button button-quiet" onClick={() => act('drink', 'drink')}><Coffee size={17}/> Uống trà sữa</button>
       <button className="button button-quiet" onClick={() => act('eat', 'blush')}><CakeSlice size={17}/> Ăn một miếng bánh</button>
       <button className="button button-quiet" onClick={() => act('sit', 'sleep')}><Moon size={17}/> Nằm thêm một chút</button>
-      <button className="button button-quiet" onClick={() => setDialogueRun((value) => value + 1)}><MessageCircle size={17}/> Nghe hai bạn trò chuyện</button>
-      {interact && <button className="round-control" aria-label="Làm hoa nở" aria-pressed={bloom} onClick={() => setBloom(!bloom)}><Flower2 size={18}/></button>}
+      <button className="button button-quiet" onClick={() => { playSound('pop'); setDialogueRun((value) => value + 1) }}><MessageCircle size={17}/> Nghe hai bạn trò chuyện</button>
+      {interact && <button className="round-control" aria-label="Làm hoa nở" aria-pressed={bloom} onClick={toggleBloom}><Flower2 size={18}/></button>}
     </div>
   </div>
 }
