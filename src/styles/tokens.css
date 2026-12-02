@@ -1,0 +1,16 @@
+:root {
+  --strawberry: #ffb7ce;
+  --lavender: #c9b8f4;
+  --cream: #fff3df;
+  --mint: #cdebd9;
+  --butter: #ffe29a;
+  --peach: #ffd6ba;
+  --sky: #cbe7fa;
+  --ink: #59453f;
+  --line: #79564b;
+  --paper: #fffcf8;
+  --pink-ink: #9a3959;
+  --display: "Nunito Variable", system-ui, sans-serif;
+  --body: "Nunito Variable", system-ui, sans-serif;
+  --hand: "Patrick Hand", "Nunito Variable", cursive;
+}

@@ -1,0 +1,291 @@
+.cartoon-character {
+  display: block;
+  appearance: none;
+  min-width: 0;
+  color: inherit;
+  padding: 0;
+  background: none;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.cartoon-character {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.character-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.character-motion,
+.character-arm,
+.character-hand,
+.character-eyes,
+.character-closed-eyes,
+.character-shadow,
+.character-leg,
+.character-head,
+.character-hair-back,
+.character-fringe,
+.character-bouquet,
+.character-camera,
+.character-flash,
+.character-dream,
+.character-snack-prop {
+  transform-box: view-box;
+}
+
+.character-motion {
+  transform-origin: 120px 253px;
+  animation: character-breathe 4.25s ease-in-out infinite;
+}
+
+[data-kind="lavender"] .character-motion { animation-delay: -.7s; }
+.character-arm-left { transform-origin: 87px 172px; }
+.character-arm-right { transform-origin: 151px 172px; }
+.character-hand-left { transform-origin: 71px 198px; }
+.character-hand-right { transform-origin: 169px 198px; }
+.character-leg-left { transform-origin: 106px 211px; }
+.character-leg-right { transform-origin: 133px 211px; }
+.character-head { transform-origin: 120px 151px; }
+.character-shadow { transform-origin: 120px 260px; }
+.character-bouquet { transform-origin: 158px 208px; animation: character-bouquet-lift .68s cubic-bezier(.2, .8, .35, 1.3) both; }
+.character-camera { transform-origin: 120px 194px; animation: character-camera-lift 1.35s cubic-bezier(.28,.8,.45,1) both; }
+.character-flash { transform-origin: 158px 160px; animation: character-camera-flash 1.35s ease-out both; }
+.character-eyes { transform-origin: 120px 115px; animation: character-blink 5.8s linear infinite; }
+[data-kind="lavender"] .character-eyes { animation-delay: -2.1s; }
+.character-pupils { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform .17s ease-out; }
+.character-blush-marks { opacity: .55; }
+.character-hair-back, .character-fringe { transform-origin: 120px 72px; animation: character-hair-sway 5.3s ease-in-out infinite; }
+
+.character-arm-right {
+  --arm-inward: -1;
+  --arm-counter: 1;
+}
+.character-arm-left {
+  --arm-inward: 1;
+  --arm-counter: -1;
+}
+
+[data-kind="strawberry"]:is([data-action="wave"], [data-action="high-five"]) .character-arm-right,
+[data-kind="lavender"]:is([data-action="wave"], [data-action="high-five"]) .character-arm-left {
+  animation-duration: 1.15s;
+  animation-timing-function: cubic-bezier(.25,.85,.35,1);
+  animation-fill-mode: both;
+}
+[data-kind="strawberry"][data-action="wave"] .character-arm-right,
+[data-kind="lavender"][data-action="wave"] .character-arm-left { animation-name: character-arm-wave; }
+[data-kind="strawberry"][data-action="wave"] .character-hand-right,
+[data-kind="lavender"][data-action="wave"] .character-hand-left { animation: character-hand-wave 1.15s ease-in-out both; }
+[data-kind="strawberry"][data-action="high-five"] .character-arm-right,
+[data-kind="lavender"][data-action="high-five"] .character-arm-left { animation-name: character-arm-five; }
+[data-action="high-five"] .character-motion { animation: character-five 1.15s ease-in-out both; }
+[data-action="high-five"][data-kind="lavender"] .character-motion { --lean: -1; }
+[data-action="high-five"][data-kind="strawberry"] .character-motion { --lean: 1; }
+[data-action="wave"] .character-head { animation: character-wave-nod 1.15s ease-out both; }
+
+.cartoon-character:is([data-action="walk"],[data-action="run"]) {
+  --stride: 16deg;
+  --stride-duration: .72s;
+  --stride-rise: -3px;
+}
+.cartoon-character[data-action="run"] {
+  --stride: 29deg;
+  --stride-duration: .40s;
+  --stride-rise: -11px;
+}
+:is([data-action="walk"],[data-action="run"]) .character-motion { animation: character-stride calc(var(--stride-duration) / 2) ease-in-out infinite; }
+:is([data-action="walk"],[data-action="run"]) :is(.character-leg-left,.character-arm-right) {
+  animation: character-limb-step var(--stride-duration) ease-in-out infinite;
+}
+:is([data-action="walk"],[data-action="run"]) :is(.character-leg-right,.character-arm-left) {
+  animation: character-limb-step var(--stride-duration) ease-in-out infinite reverse;
+}
+
+[data-action="jump"] .character-motion { animation: character-hop .9s ease both; }
+[data-action="jump"] .character-shadow { animation: character-shadow-hop .9s ease both; }
+[data-action="dance"] .character-motion { animation: character-dance .75s ease-in-out 3; }
+[data-action="dance"] .character-arm { animation: character-dance-arm .75s ease-in-out 3; }
+[data-action="dance"] .character-leg-left { animation: character-limb-step .75s ease-in-out 3; --stride: 7deg; }
+[data-action="dance"] .character-leg-right { animation: character-limb-step .75s ease-in-out 3 reverse; --stride: 7deg; }
+[data-action="celebrate"] .character-motion { animation: character-hop .86s ease 2; }
+[data-action="celebrate"] .character-shadow { animation: character-shadow-hop .86s ease 2; }
+[data-action="celebrate"] .character-arm { animation: character-cheer-arm .86s ease-out 2; }
+
+[data-action="blush"] .character-head { animation: character-blush-bow .85s ease-in-out both; }
+[data-action="blush"] .character-cheeks { animation: character-blush-color .85s ease-in-out both; }
+[data-action="blush"] .character-blush-marks { opacity: 1; }
+[data-action="sleep"] .character-motion { animation: character-breathe 3.2s ease-in-out infinite; }
+[data-action="sleep"] .character-head { animation: character-nap .9s cubic-bezier(.2, .5, .4, 1) both; }
+.character-closed-eyes { transform-origin: 120px 117px; }
+[data-action="sleep"] .character-eyes { animation: character-eyes-shut .52s ease-in-out both; }
+[data-action="sleep"] .character-closed-eyes { animation: character-eyelids .52s ease-out both; }
+[data-action="sleep"] .character-dream { animation: character-dream .9s ease-out both, character-float 3.2s .9s ease-in-out infinite; }
+[data-action="sit"] .character-head { animation: character-blush-bow .65s ease both; }
+
+[data-action="photo"] :is(.character-arm,.character-hand) { animation: character-photo-arms 1.35s ease both; }
+[data-action="drink"] .character-head,
+[data-action="eat"] .character-head { animation: character-snack 1.15s ease both; }
+[data-action="drink"] .character-arm-right,
+[data-action="eat"] .character-arm-right { animation: character-snack-arm 1.15s ease both; }
+.character-snack-prop { transform-origin: 146px 196px; animation: character-snack-lift 1.15s ease both; }
+[data-action="flowers"] .character-arm-right { transform: rotate(16deg); }
+
+.cartoon-character[data-active="false"] *,
+.cartoon-character[data-active="false"] *::before,
+.cartoon-character[data-active="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes character-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: translateY(-2px) scale(.992, 1.014); }
+}
+@keyframes character-hair-sway {
+  0%, 100% { transform: rotate(-.35deg); }
+  50% { transform: rotate(.7deg); }
+}
+@keyframes character-blink {
+  0%, 41%, 47%, 91%, 96%, 100% { transform: scaleY(1); }
+  44%, 94% { transform: scaleY(.07); }
+}
+@keyframes character-arm-wave {
+  0%, 100% { transform: rotate(0); }
+  24%, 59% { transform: rotate(calc(145deg * var(--arm-inward))); }
+  42%, 76% { transform: rotate(calc(118deg * var(--arm-inward))); }
+}
+@keyframes character-hand-wave {
+  0%, 24%, 59%, 100% { transform: rotate(0); }
+  42%, 76% { transform: rotate(23deg); }
+}
+@keyframes character-wave-nod {
+  0%, 100% { transform: rotate(0); }
+  28%, 61% { transform: rotate(-5deg); }
+  47%, 80% { transform: rotate(3deg); }
+}
+@keyframes character-arm-five {
+  0%, 16%, 100% { transform: rotate(0); }
+  20% { transform: rotate(calc(-18deg * var(--arm-inward))); }
+  36% { transform: rotate(calc(108deg * var(--arm-inward))); }
+  46% { transform: rotate(calc(124deg * var(--arm-inward))); }
+  62% { transform: rotate(calc(86deg * var(--arm-inward))); }
+}
+@keyframes character-five {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(calc(-7deg * var(--lean))) scale(1.04,.96); }
+  36% { transform: translateY(-2px) rotate(calc(4deg * var(--lean))); }
+  54% { transform: translateY(-5px) rotate(calc(-5deg * var(--lean))); }
+}
+@keyframes character-stride {
+  0%, 100% { transform: translateY(0) scale(1.015,.985); }
+  50% { transform: translateY(var(--stride-rise)) scale(.99,1.01); }
+}
+@keyframes character-limb-step {
+  0%, 100% { transform: rotate(calc(var(--stride) * -1)); }
+  50% { transform: rotate(var(--stride)); }
+}
+@keyframes character-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  14% { transform: translateY(3px) scale(1.065,.92); }
+  29% { transform: translateY(-23px) scale(.975,1.045); }
+  47% { transform: translateY(-37px) scale(.99,1.015); }
+  66% { transform: translateY(-25px) scale(1,1.035); }
+  82% { transform: translateY(3px) scale(1.07,.91); }
+  93% { transform: scale(.985,1.015); }
+}
+@keyframes character-shadow-hop {
+  0%, 100% { transform: scale(1); opacity: .13; }
+  49% { transform: scale(.64,.7); opacity: .06; }
+}
+@keyframes character-dance {
+  0%, 100% { transform: rotate(-7deg) translate(-5px,-1px); }
+  25% { transform: translateY(-12px) scale(.98,1.02); }
+  50% { transform: rotate(7deg) translate(5px,0) scale(1.025,.98); }
+  75% { transform: translateY(-11px) scale(.98,1.02); }
+}
+@keyframes character-dance-arm {
+  0%, 100% { transform: rotate(calc(100deg * var(--arm-inward))); }
+  50% { transform: rotate(calc(30deg * var(--arm-inward))); }
+}
+@keyframes character-cheer-arm {
+  0%, 100% { transform: rotate(0); }
+  45% { transform: rotate(calc(150deg * var(--arm-inward))); }
+  75% { transform: rotate(calc(60deg * var(--arm-inward))); }
+}
+@keyframes character-blush-bow {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: translateY(4px) rotate(6deg); }
+}
+@keyframes character-blush-color {
+  0%, 100% { opacity: .82; }
+  50% { opacity: 1; }
+}
+@keyframes character-nap {
+  from { transform: rotate(0); }
+  to { transform: translateY(6px) rotate(-8deg); }
+}
+@keyframes character-eyelids {
+  0%, 52% { opacity: 0; transform: scaleY(.26); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes character-eyes-shut {
+  0%, 9% { opacity: 1; transform: scaleY(1); }
+  72% { opacity: .73; transform: scaleY(.08); }
+  100% { opacity: 0; transform: scaleY(.04); }
+}
+@keyframes character-dream {
+  0%, 50% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: .84; transform: translateY(0); }
+}
+@keyframes character-float {
+  0%, 100% { transform: translateY(0); opacity: .84; }
+  50% { transform: translateY(-5px); opacity: .42; }
+}
+@keyframes character-bouquet-lift {
+  0% { transform: translateY(16px) rotate(8deg); opacity: .42; }
+  100% { transform: translateY(0) rotate(-4deg); opacity: 1; }
+}
+@keyframes character-camera-lift {
+  0% { transform: translateY(11px) rotate(-5deg); }
+  36%, 72% { transform: translateY(-35px) rotate(0); }
+  100% { transform: translateY(0); }
+}
+@keyframes character-camera-flash {
+  0%, 54%, 64%, 100% { transform: scale(0); opacity: 0; }
+  57% { transform: scale(1.3); opacity: 1; }
+}
+@keyframes character-photo-arms {
+  0%, 100% { transform: rotate(0); }
+  36%, 72% { transform: translateY(-12px) rotate(calc(44deg * var(--arm-counter))); }
+}
+@keyframes character-snack {
+  0%, 100% { transform: rotate(0); }
+  34%, 68% { transform: rotate(7deg) translateY(4px); }
+}
+@keyframes character-snack-arm {
+  0%, 100% { transform: rotate(0); }
+  34%, 68% { transform: rotate(54deg) translateY(-18px); }
+}
+@keyframes character-snack-lift {
+  0%, 100% { transform: translate(0,0); }
+  34%, 68% { transform: translate(-18px,-23px) rotate(-9deg); }
+}
+.reduce-motion .cartoon-character *, .reduce-motion .cartoon-character *::before, .reduce-motion .cartoon-character *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.reduce-motion .cartoon-character[data-action="sleep"] .character-eyes { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .cartoon-character *, .cartoon-character *::before, .cartoon-character *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-action="high-five"] .character-arm-right { transform: rotate(-109deg); }
+  [data-action="high-five"][data-kind="lavender"] .character-arm-left { transform: rotate(109deg); }
+  [data-action="high-five"][data-kind="lavender"] .character-arm-right { transform: none; }
+  .cartoon-character[data-action="sleep"] .character-eyes { opacity: 0; }
+}

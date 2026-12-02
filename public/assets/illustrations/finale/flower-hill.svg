@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 470" fill="none">
+  <defs>
+    <pattern id="flecks" width="37" height="19" patternUnits="userSpaceOnUse"><path d="M5 5h2m15 8h2m10-9h1" stroke="#263c37" opacity=".19" stroke-linecap="round"/></pattern>
+    <g id="flower" stroke="#543e45" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M0 48Q7 25 1 8M5 33q9-13 19-8-6 11-19 8Zm-1 8q-15-3-19-14Q-5 25 4 41Z" fill="#94a77b"/>
+      <path d="M-1 6q-15 3-15-5-2-6 10-7-6-10 1-12Q3-20 4-8q8-8 12-2 5 6-7 11 10 3 6 9-5 5-13-2-4 11-10 7-6-3 7-9Z" fill="currentColor"/>
+      <circle cx="1" cy="1" r="3.4" fill="#f5cb87"/>
+    </g>
+    <g id="sprig" stroke="#81956f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 54Q8 18 29 2"/><path d="M7 31q-14-6-13-19 11 1 13 19Zm3-5q13-10 25-4-11 9-25 4Zm7-9q-6-11 2-16 6 9-2 16Zm10-8Q31 0 39 0q-1 8-12 9Z" fill="#9bb085"/>
+    </g>
+    <g id="grass" stroke="#a3ad89" stroke-width="1.5" stroke-linecap="round"><path d="M0 9q0-5-4-8m4 8q2-7 7-9m-7 9q5-4 10-3"/></g>
+  </defs>
+  <path d="M0 176q244-60 474 22t425 12q290-122 501-40v300H0Z" fill="#536666"/>
+  <path d="M0 205q249-96 441-3 95 46 211 55 186 11 373-64 214-91 375 39v238H0Z" fill="#60746c"/>
+  <path d="M0 250q157-78 338-52 124 20 240 89 194 98 386 12 245-111 436-40v211H0Z" fill="#6f826f"/>
+  <path d="M0 294q207-113 451-37 113 34 188 91 128 82 378-12 246-92 383-49v183H0Z" fill="#7f9279"/>
+  <path d="M0 349q223-80 405-32 74 17 204 85 120 62 399-16 214-61 392-16v100H0Z" fill="#657e69"/>
+  <path d="M0 418q196-47 366-18 138 25 255 70H0Zm1400-16q-180-36-350 3-134 28-283 65h633Z" fill="#536c60"/>
+  <path d="M0 255h1400v215H0Z" fill="url(#flecks)"/>
+  <path d="M90 347q64-26 136-28m27-1 84 6m734 32 96-20m-22 36 53-10m-317 43 78-17m-514-69 41 13m141 79 48 12m-367-48 67 13" stroke="#a4ae87" stroke-width="1.8" stroke-linecap="round" opacity=".53"/>
+  <g>
+    <use href="#sprig" transform="translate(10 454) rotate(-13) scale(1.35)"/><use href="#sprig" transform="translate(53 464) rotate(3) scale(1.17)"/>
+    <use href="#flower" color="#f5bec7" transform="translate(55 366) rotate(-13) scale(1.36)"/>
+    <use href="#flower" color="#fbe6ba" transform="translate(129 409) rotate(13) scale(1.16)"/>
+    <use href="#flower" color="#c5b6e3" transform="translate(193 426) rotate(-8) scale(.93)"/>
+    <use href="#flower" color="#f6c6bc" transform="translate(255 392) rotate(5) scale(.66)"/>
+    <use href="#flower" color="#f5e2af" transform="translate(343 437) rotate(12) scale(.8)"/>
+    <use href="#flower" color="#dfbfdc" transform="translate(402 421) rotate(16) scale(.57)"/>
+    <use href="#flower" color="#f8e2b4" transform="translate(1164 396) rotate(-12) scale(.8)"/>
+    <use href="#flower" color="#e8bbcb" transform="translate(1219 413) rotate(-8) scale(1.03)"/>
+    <use href="#flower" color="#c4b9e4" transform="translate(1272 381) rotate(12) scale(1.23)"/>
+    <use href="#flower" color="#f8e5b9" transform="translate(1351 391) rotate(14) scale(1.35)"/>
+    <use href="#sprig" transform="translate(1375 470) rotate(-20) scale(1.42)"/>
+    <use href="#sprig" transform="translate(1294 466) rotate(5) scale(1.05)"/>
+    <use href="#grass" x="96" y="391"/><use href="#grass" x="170" y="371"/><use href="#grass" x="204" y="335"/><use href="#grass" x="292" y="363"/><use href="#grass" x="367" y="367"/><use href="#grass" x="452" y="410"/><use href="#grass" x="516" y="423"/><use href="#grass" x="787" y="438"/><use href="#grass" x="921" y="410"/><use href="#grass" x="954" y="382"/><use href="#grass" x="1055" y="391"/><use href="#grass" x="1196" y="370"/>
+  </g>
+</svg>

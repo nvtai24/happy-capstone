@@ -1,0 +1,44 @@
+export interface FriendProfile {
+  id: 'strawberry' | 'lavender'
+  name: string
+  fallbackName: string
+  nickname: string
+  description: string
+  themeColor: string
+  characterAsset: string
+  portraitAsset: string
+  portraitPlaceholder: string
+  dialogue: string[]
+  letter: string[]
+}
+
+export interface MemoryPhoto {
+  id: string
+  src: string
+  caption?: string
+  date?: string
+  category?: string
+  visible: boolean
+  placeholder: boolean
+  recipient?: FriendProfile['id']
+  order?: number
+  aspectRatio?: string
+}
+
+export type SceneId = 'opening' | 'celebration' | 'cozy' | 'memories' | 'letters' | 'finale'
+export interface SceneProps {
+  active: boolean
+  reducedMotion: boolean
+  goTo: (scene: SceneId) => void
+}
+
+export interface AssetEntry {
+  id: string
+  path: string
+  type: 'portrait' | 'memory' | 'finale' | 'character' | 'mascot' | 'illustration' | 'sticker' | 'background'
+  scene: SceneId
+  ratio: string
+  dimensions: string
+  placeholder: boolean
+  instructions: string
+}

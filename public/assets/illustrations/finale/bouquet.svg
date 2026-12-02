@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 155" fill="none">
+  <defs>
+    <g id="bloom" stroke="#79564b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-2 2q-15 2-15-7 1-9 13-6-6-11 2-13 8-3 11 9 9-6 15 1 4 8-10 12 9 6 5 12-5 5-14-2-6 8-13 4-5-5 6-10Z" fill="currentColor"/>
+      <path d="M-3 0q0-5 5-5t6 5q-2 6-6 6-5-1-5-6Z" fill="#ffe1a0"/>
+      <path d="M0-1h.1m4-1h.1m-.8 4h.1" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <path d="M101 133Q93 88 51 40m49 95q7-58 14-100m-10 95q16-51 49-85m-51 81q-21-56-28-84m32 74q20-47 28-89" stroke="#788b61" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M80 96Q43 75 31 62q29-7 49 34Zm28 4q22-38 51-32-7 17-51 32Zm17-31q-5-28 10-39 10 16-10 39ZM67 73Q44 62 45 47q19 3 22 26Z" stroke="#75855f" stroke-width="2" stroke-linejoin="round" fill="#a8b986"/>
+  <use href="#bloom" x="48" y="43" color="#f59fb5"/>
+  <use href="#bloom" transform="translate(111 32) rotate(11) scale(1.05)" color="#dac0f2"/>
+  <use href="#bloom" transform="translate(147 52) rotate(16) scale(.94)" color="#ffefcf"/>
+  <use href="#bloom" transform="translate(77 60) rotate(-16) scale(.74)" color="#fff0c9"/>
+  <use href="#bloom" transform="translate(111 66) rotate(27) scale(.77)" color="#f4b3c6"/>
+  <path d="M54 79q25 16 51 17l35-16-9 48q-19 18-25 19-13 1-30-13Z" fill="#f3c7a4" stroke="#79564b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m56 82 53 26 32-27-11 49q-13 17-27 17l-27-20Z" fill="#ffdfb5" stroke="#79564b" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M104 109q-9-10-20-8-8 4-4 11 5 7 21 1-12 10-15 20l8-1 3 5q5-14 10-22 2 12 15 21l2-6 7-1q-15-7-20-15 20 4 22-4 0-9-10-8-8 0-16 8Z" fill="#e59db8" stroke="#79564b" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M106 108q-4 1-4 4 1 5 6 5 6-1 4-6-2-4-6-3Z" fill="#efb6ca" stroke="#79564b" stroke-width="1.5"/>
+  <path d="M25 36q2 7 9 9-8 1-9 9-1-8-9-9 7-2 9-9Zm145 23q1 6 7 7-6 2-7 7-2-5-7-7 5-1 7-7Zm-15-35q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z" fill="#f5ca7d"/>
+</svg>

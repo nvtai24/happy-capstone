@@ -1,0 +1,193 @@
+.finale-scene {
+  --finale-paper: #fff4df;
+  --finale-gold: #f8d294;
+  --finale-sky-top: #735872;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff2de;
+  color: var(--finale-paper);
+  text-align: center;
+}
+.finale-scene[data-night="true"] { --finale-sky-top: #30334f; }
+.finale-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  min-height: 41rem;
+  scroll-margin-top: calc(var(--header, 4rem) + 2px);
+  padding: clamp(4.5rem, 10vw, 8rem) max(1.25rem, calc((100% - 72rem) / 2)) clamp(6.5rem, 14vw, 12rem);
+  background-color: var(--finale-sky-top);
+  box-shadow: 0 2px 0 #536c60;
+  transition: background-color 2.8s ease;
+}
+.finale-sky {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(0deg, #b88e96, #a47685 18%, transparent 70%);
+}
+.finale-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,#60516c 34%,#50425e 55%, transparent 92%);
+  opacity: 0;
+  transition: opacity 2.8s ease;
+}
+.finale-scene[data-night="true"] .finale-sky::after { opacity: 1; }
+.finale-hill {
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 -1px;
+  height: clamp(12rem, 27vw, 25rem);
+  background: url('/assets/illustrations/finale/flower-hill.svg') center bottom / cover no-repeat;
+}
+.finale-star {
+  position: absolute;
+  z-index: 1;
+  aspect-ratio: 1;
+  background: #ffe6b7;
+  clip-path: polygon(50% 0,60% 38%,100% 50%,62% 62%,50% 100%,38% 63%,0 50%,39% 39%);
+  opacity: .76;
+  animation: finale-twinkle 3.1s ease-in-out infinite alternate;
+}
+.finale-cloud {
+  position: absolute;
+  bottom: 39%;
+  width: 18rem;
+  height: 3.55rem;
+  border-radius: 65% 75% 31% 42% / 80% 90% 32% 55%;
+  background: #eac9bd;
+  opacity: .38;
+}
+.finale-cloud::before, .finale-cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.finale-cloud::before { width: 44%; height: 141%; top: -50%; left: 11%; }
+.finale-cloud::after { width: 41%; height: 110%; top: -31%; right: 17%; }
+.finale-cloud--one { left: 0; animation: finale-cloud-drift 13s ease-in-out infinite alternate; }
+.finale-cloud--two { right: -3rem; bottom: 26%; opacity: .22; transform: scale(.73); animation: finale-cloud-drift 16s -5s ease-in-out infinite alternate-reverse; }
+.finale-lantern { position: absolute; z-index: 1; width: 1.7rem; opacity: .94; filter: drop-shadow(0 0 7px #ffd29c5e); animation: finale-lantern-float 5s ease-in-out infinite alternate; }
+.finale-lantern--first { top: 28%; left: 8%; }
+.finale-lantern--second { top: 12%; left: 49%; width: 1.2rem; animation-delay: -2s; }
+.finale-lantern--third { top: 40%; right: 7%; width: 1.34rem; animation-delay: -3.5s; }
+
+.finale-picture { position: relative; isolation: isolate; align-self: stretch; min-height: 25rem; }
+.finale-moon {
+  position: absolute;
+  top: 1%;
+  left: 12%;
+  display: block;
+  width: clamp(5.8rem, 13vw, 11rem);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  filter: drop-shadow(0 0 1.25rem #f8daae4d);
+}
+button.finale-moon { cursor: pointer; }
+.finale-moon svg { display: block; width: 100%; }
+.finale-moon:hover svg { transform: rotate(-5deg); }
+.finale-fireworks { position: absolute; z-index: -1; top: 5%; left: 21%; width: 82%; overflow: visible; pointer-events: none; }
+.finale-burst { opacity: 0; transform-origin: 0 0; animation: finale-burst 1.75s ease-out both; }
+.finale-burst--first { color: #fbdca2; }
+.finale-burst--second { color: #e5cafa; animation-delay: .42s; }
+.finale-burst--third { color: #f8bdcd; animation-delay: .73s; }
+.finale-fireworks[data-static="true"] .finale-burst { opacity: .93; animation: none; }
+.finale-butterfly { position: absolute; z-index: 2; width: clamp(1.35rem, 3vw, 2.15rem); animation: finale-lantern-float 6s ease-in-out infinite alternate; pointer-events: none; }
+.finale-butterfly--first { left: 5%; bottom: 4%; }
+.finale-butterfly--second { right: 9%; bottom: 24%; width: clamp(1.1rem, 2.6vw, 1.7rem); animation-delay: -3s; }
+.finale-petals i { position: absolute; width: .52rem; height: .35rem; border-radius: 80% 40% 78% 37%; background: #edafc5; opacity: .8; animation: finale-lantern-float 7s ease-in-out infinite alternate-reverse; }
+.finale-petals i:nth-child(1) { bottom: 3%; right: 10%; animation-delay: -1s; }
+.finale-petals i:nth-child(2) { bottom: 40%; right: 30%; animation-delay: -4s; }
+.finale-petals i:nth-child(3) { bottom: 23%; left: 10%; animation-delay: -2s; }
+.finale-duo { position: absolute; z-index: 1; bottom: -4.8rem; left: 46%; display: flex; width: min(81%, 29rem); align-items: flex-end; transform: translateX(-50%); }
+.finale-duo::before { content: ""; position: absolute; z-index: -1; bottom: 9%; left: 8%; right: 8%; height: 9%; border-radius: 50%; background: #41544e51; }
+.finale-character { width: 50%; flex: 0 0 50%; }
+.finale-character--lavender { margin-left: -5%; }
+.finale-bouquet { position: absolute; z-index: 2; bottom: 4%; width: 24%; pointer-events: none; }
+.finale-bouquet--first { left: -8%; transform: rotate(-14deg); }
+.finale-bouquet--second { right: 3%; transform: rotate(14deg); }
+.finale-mochi { position: absolute; z-index: 3; right: -4%; bottom: 1%; width: 23%; }
+
+.finale-copy { position: relative; z-index: 2; max-width: 35rem; margin-inline: auto; }
+.finale-copy .scene-kicker { color: var(--finale-gold); }
+.finale-copy .scene-title { margin: .65rem 0 1.2rem; color: var(--finale-paper); text-wrap: balance; text-shadow: 0 3px 0 #493e5d50; }
+.finale-title-break { display: none; }
+.finale-message { max-width: 29rem; margin: 0 auto; color: #fff6ea; font: 650 clamp(1rem, 2.3vw, 1.15rem) / 1.56 var(--body); text-wrap: pretty; }
+.finale-message p { margin: .45rem 0; }
+.finale-scene[data-playing="true"] .finale-message p { animation: finale-quote .68s ease-out both; }
+.finale-last-line { margin: 1.2rem 0 0; color: var(--finale-gold); font: 400 clamp(1.5rem, 4vw, 2.1rem) / 1.2 var(--hand); }
+
+.finale-keepsake { padding: clamp(2rem, 6vw, 4rem) 1rem clamp(3rem, 6.5vw, 5rem); color: var(--ink); background: #fff2de; }
+.finale-photo {
+  width: min(100%, 24rem);
+  padding: .7rem .7rem 1rem;
+  margin: 0 auto 1.65rem;
+  transform: rotate(-1.5deg);
+  border: 1px solid #cdae9a;
+  border-radius: .25rem;
+  background: #fffbf2;
+  box-shadow: 0 .5rem 1rem #8b5d5328;
+}
+.finale-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.finale-photo figcaption { margin-top: .5rem; }
+.finale-date { margin: 0 0 1.25rem; font-family: var(--hand); font-size: 1.35rem; }
+.finale-actions, .finale-revisit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem; }
+.finale-actions .button { display: inline-flex; justify-content: center; align-items: center; gap: .55rem; min-height: 2.9rem; padding: .66rem 1rem; border: 1.5px solid #8e4b63; border-radius: 99rem; cursor: pointer; font: 800 .98rem / 1.2 var(--body); }
+.finale-actions .finale-save { color: #fff7ee; background: #874c65; }
+.finale-actions .finale-save:hover { background: #724056; }
+.finale-actions .finale-save:disabled { cursor: progress; }
+.finale-actions .finale-replay { color: #863b57; background: #fff8e9; }
+.finale-actions .finale-replay:hover { background: #fae3de; }
+.finale-scene[data-celebrating="true"] .finale-replay { background: #ffe2b6; }
+.finale-export-status { min-height: 1.25rem; margin: .45rem 0 .15rem; font-weight: 750; }
+.finale-revisit { gap: .15rem clamp(.6rem, 2vw, 1.4rem); }
+.finale-revisit button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: 0 .25rem;
+  border: 0;
+  background: transparent;
+  color: #763e55;
+  font: 800 .92rem var(--body);
+  cursor: pointer;
+}
+.finale-revisit button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.finale-scene[data-playing="false"] :is(.finale-lantern,.finale-star,.finale-cloud,.finale-burst,.finale-butterfly,.finale-petals i) { animation-play-state: paused; }
+
+@keyframes finale-twinkle { from { opacity: .38; scale: .8; } to { opacity: .93; scale: 1.08; } }
+@keyframes finale-lantern-float { from { translate: 0 9px; rotate: -5deg; } to { translate: 10px -8px; rotate: 5deg; } }
+@keyframes finale-cloud-drift { from { translate: -12px 0; } to { translate: 35px -4px; } }
+@keyframes finale-burst { 0% { opacity: 0; scale: .18; } 22% { opacity: .9; } 47% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.23; } }
+@keyframes finale-quote { from { opacity: .72; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 780px) {
+  .finale-stage { grid-template-columns: minmax(0, 1fr); padding: 3.8rem 1rem clamp(.5rem, 4vw, 1.5rem); }
+  .finale-copy { grid-row: 1; }
+  .finale-picture { grid-row: 2; min-height: clamp(16rem, 50vw, 22rem); }
+  .finale-duo { bottom: 2%; left: 50%; width: clamp(11rem, 50vw, 20rem); }
+  .finale-moon { top: 14%; left: max(0%, calc(50% - 15rem)); width: clamp(4.5rem, 14vw, 7.2rem); }
+  .finale-fireworks { top: 5%; left: 22%; width: 66%; }
+  .finale-hill { height: clamp(10rem, 35vw, 18rem); }
+  .finale-lantern--first { top: 58%; }
+  .finale-lantern--second { left: 84%; top: 45%; }
+}
+@media (max-width: 470px) {
+  .finale-title-break { display: initial; }
+  .finale-lantern--first { left: 4%; top: 66%; width: 1.2rem; }
+  .finale-lantern--third { right: 8%; top: 64%; }
+  .finale-copy { padding-inline: .34rem; }
+  .finale-moon { left: 3%; }
+  .finale-cloud--one { left: -6rem; width: 13rem; bottom: 30%; opacity: .28; }
+  .finale-cloud--two { right: -5rem; bottom: 24%; }
+  .finale-actions { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-stage, .finale-sky::after { transition: none; }
+  .finale-lantern, .finale-star, .finale-cloud, .finale-burst, .finale-butterfly, .finale-petals i, .finale-scene[data-playing="true"] .finale-message p { animation: none; }
+}
