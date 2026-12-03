@@ -9,9 +9,10 @@ interface PhotoLightboxProps {
   onChange: (index: number) => void
   onClose: () => void
   fallback: string
+  immersive?: boolean
 }
 
-export function PhotoLightbox({ photos, index, onChange, onClose, fallback }: PhotoLightboxProps) {
+export function PhotoLightbox({ photos, index, onChange, onClose, fallback, immersive = false }: PhotoLightboxProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const photo = photos[index]
@@ -36,7 +37,7 @@ export function PhotoLightbox({ photos, index, onChange, onClose, fallback }: Ph
   return (
     <dialog
       ref={dialog}
-      className="album-lightbox"
+      className={'album-lightbox' + (immersive ? ' album-lightbox--immersive' : '')}
       aria-label="Ảnh kỷ niệm"
       onCancel={(event) => { event.preventDefault(); onClose() }}
       onKeyDown={(event) => {

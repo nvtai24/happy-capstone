@@ -2,9 +2,11 @@ import { useRef, useState } from 'react'
 import { Camera, ChevronLeft, ChevronRight, Flower2, ImagePlus, Sparkles, Stars } from 'lucide-react'
 import { AlbumImage } from '../components/scrapbook/AlbumImage'
 import { PhotoLightbox } from '../components/scrapbook/PhotoLightbox'
+import { GroupAlbum } from '../components/scrapbook/GroupAlbum'
 import { Character } from '../components/characters/Character'
 import { Mascot } from '../components/mascots/Mascot'
 import { celebration, displayName } from '../data/celebration.config'
+import { initialMemories } from '../data/assets.manifest'
 import type { MemoryPhoto, SceneProps } from '../data/types'
 import './memories.css'
 
@@ -165,6 +167,12 @@ export default function MemoriesScene({ active, reducedMotion, playSound }: Scen
   const preview = celebration.presentation.mode === 'development-preview'
   const photos = visibleMemories(preview)
   const portraits = visiblePortraits(preview)
+  const groupConfig = celebration.groupAlbum
+  const realGroupPhotos = groupConfig.photos
+    .filter((photo) => photo.visible && !photo.placeholder && photo.src.trim())
+    .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER))
+  const useGroupPreview = realGroupPhotos.length === 0 && groupConfig.showPreview
+  const groupPhotos = useGroupPreview ? initialMemories : realGroupPhotos
   const [mascotAwake, setMascotAwake] = useState(false)
   const interactive = celebration.presentation.enableCharacterInteractions
 
@@ -196,6 +204,9 @@ export default function MemoriesScene({ active, reducedMotion, playSound }: Scen
           celebration.presentation.showIllustratedFallbacks && <IllustratedSpread active={active} reducedMotion={reducedMotion} playSound={playSound} />
         )}
       </div>
+      {groupPhotos.length > 0 && (
+        <GroupAlbum title={groupConfig.title} photos={groupPhotos} preview={useGroupPreview} fallback={fallback} />
+      )}
       <aside className="album-future">
         <div className="album-future-icon"><ImagePlus size={35} aria-hidden="true" /></div>
         <div>

@@ -65,6 +65,11 @@ export const celebration = {
     'Và đừng quên tự hào về bản thân nhé!',
   ],
   memories: initialMemories as MemoryPhoto[],
+  groupAlbum: {
+    title: 'Album ảnh nhóm',
+    showPreview: true,
+    photos: [] as MemoryPhoto[],
+  },
   finalGroupPhoto: '',
   finalGroupPlaceholder: '/assets/photos/finale/group-photo.svg',
   celebrationDate: '',

@@ -1,0 +1,85 @@
+.group-album {
+  display: grid;
+  justify-items: center;
+  margin-block: clamp(36px, 6vw, 76px) clamp(38px, 6vw, 74px);
+  padding-block: clamp(10px, 2vw, 24px);
+}
+
+.group-album-stack {
+  position: relative;
+  isolation: isolate;
+  width: min(94%, 900px);
+}
+
+.group-album-print {
+  display: block;
+  width: 100%;
+  padding: clamp(4px, 1vw, 9px);
+  border: 1px solid #d3c1cf;
+  border-radius: 7px;
+  background: #fffaf2;
+  box-shadow: 0 8px 17px #61475d29;
+}
+
+.group-album-layer { position: absolute; inset: 0; pointer-events: none; }
+.group-album-layer img, .group-album-picture img { display: block; width: 100%; height: 100%; }
+.group-album-layer img { object-fit: cover; border-radius: 3px; }
+.group-album-layer-1 { z-index: -1; transform: translate(3%, 1%) rotate(5deg); }
+.group-album-layer-2 { z-index: -2; transform: translate(-3%, 2%) rotate(-6deg); background: #ffedf2; }
+.group-album-front { position: relative; cursor: zoom-in; }
+.group-album-front:hover { box-shadow: 0 12px 22px #61475d35; }
+
+.group-album-picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  background: #f8efe4;
+  animation: group-album-turn .24s ease-out;
+}
+.group-album-picture img { object-fit: cover; }
+@keyframes group-album-turn { from { opacity: .65; transform: translateX(5px); } }
+
+.group-album-stack > .album-icon-button {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border-color: #fff8edc7;
+  background: #fffaf0e0;
+  color: #604457;
+  box-shadow: 0 2px 9px #402f482b;
+  transition: opacity .18s ease, background .18s ease;
+}
+.group-album-stack > .album-icon-button:hover { background: #fffbf4; }
+.group-album-prev { left: clamp(7px, 2vw, 18px); }
+.group-album-next { right: clamp(7px, 2vw, 18px); }
+
+@media (hover: hover) {
+  .group-album-stack:not(:hover):not(:focus-within) > .album-icon-button { opacity: 0; }
+}
+
+.group-album-status, .album-lightbox--immersive .album-lightbox-photo figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.album-lightbox--immersive .album-lightbox-inner { width: min(100%, 1440px); }
+.album-lightbox--immersive .album-lightbox-photo { width: 100%; }
+.album-lightbox--immersive .album-lightbox-photo img {
+  width: 100%;
+  height: calc(100dvh - 28px);
+  max-height: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group-album-picture { animation: none; }
+}

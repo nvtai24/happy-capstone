@@ -59,6 +59,18 @@ Cấu hình mặc định là `gift-ready`, `hideUnusedPhotoSlots: true` và `sh
 
 Ảnh trong `public/` có thể tải trực tiếp từ hosting, kể cả khi mục ảnh đang ẩn. Chỉ đặt tại đó những ảnh được phép chia sẻ. Xóa ảnh riêng tư khỏi thư mục triển khai và kiểm tra mã nguồn hoặc lịch sử Git sẽ được gửi lên trước khi công khai.
 
+## Thêm ảnh nhóm
+
+**Album ảnh nhóm** nằm trong cảnh Kỷ niệm và hiển thị dưới dạng một chồng ảnh. Khi chưa có ảnh thật, album dùng 30 tranh mẫu. Dùng hai nút mũi tên để lật chồng hoặc bấm tấm trên cùng để xem lớn. Trong chế độ xem lớn có thể dùng phím mũi tên hoặc vuốt để chuyển ảnh.
+
+Đặt ảnh nhóm vào `public/assets/photos/` và thêm từng mục vào `groupAlbum.photos` trong cấu hình. Mỗi mục có thể viết theo mẫu sau.
+
+```ts
+{ id: 'nhom-01', src: '/assets/photos/nhom-01.webp', visible: true, placeholder: false }
+```
+
+Mỗi ảnh dùng một `id` riêng. Có thể thêm `caption`, `date` và `order`. Khi có ảnh thật đang hiển thị, chúng tự thay bộ tranh mẫu. Đặt `groupAlbum.showPreview: false` để ẩn bản xem thử khi chưa có ảnh.
+
 ## Âm thanh và minh họa
 
 - Mở **Âm thanh** trên thanh đầu trang để bật **Nhạc nền**, bật **Hiệu ứng** hoặc chỉnh **Âm lượng**. Nhạc hộp và hiệu ứng có công tắc riêng. Khi bật hiệu ứng, các nút tương tác phát âm thanh ngắn tương ứng với động tác. Trang ghi nhớ mức âm lượng chung.
