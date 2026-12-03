@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { MailOpen, X } from 'lucide-react'
+import type { FormEvent } from 'react'
+import { LockKeyhole, MailOpen, X } from 'lucide-react'
 import { celebration, displayName } from '../data/celebration.config'
 import type { FriendProfile, SceneProps } from '../data/types'
 import { Character } from '../components/characters/Character'
@@ -26,26 +27,49 @@ function EnvelopeIllustration({ lavender }: { lavender: boolean }) {
   )
 }
 
-function LetterDialog({ friend, reducedMotion, onClose, onReplay }: {
+function LetterDialog({ friend, reducedMotion, onClose, onRead }: {
   friend: FriendProfile
   reducedMotion: boolean
   onClose: () => void
-  onReplay: () => void
+  onRead: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const passwordInput = useRef<HTMLInputElement>(null)
+  const letterTitle = useRef<HTMLHeadingElement>(null)
+  const [unlocked, setUnlocked] = useState(false)
+  const [incorrect, setIncorrect] = useState(false)
   const [skip, setSkip] = useState(reducedMotion)
   const [replay, setReplay] = useState(0)
 
   useEffect(() => {
     const element = dialog.current
-    if (element && !element.open) element.showModal()
+    if (element && !element.open) {
+      element.showModal()
+      passwordInput.current?.focus({ preventScroll: true })
+    }
     const closeOnNavigation = () => element?.close()
     window.addEventListener('hashchange', closeOnNavigation)
     return () => window.removeEventListener('hashchange', closeOnNavigation)
   }, [])
 
+  useEffect(() => {
+    if (unlocked) letterTitle.current?.focus({ preventScroll: true })
+  }, [unlocked])
+
+  function unlock(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (passwordInput.current?.value !== celebration.letterPassword) {
+      setIncorrect(true)
+      passwordInput.current?.focus()
+      passwordInput.current?.select()
+      return
+    }
+    setUnlocked(true)
+    onRead()
+  }
+
   function readAgain() {
-    onReplay()
+    onRead()
     setSkip(reducedMotion)
     setReplay((previous) => previous + 1)
     if (dialog.current) dialog.current.scrollTop = 0
@@ -53,7 +77,7 @@ function LetterDialog({ friend, reducedMotion, onClose, onReplay }: {
 
   return (
     <dialog
-      className={'letter-dialog letter-dialog--' + friend.id}
+      className={'letter-dialog letter-dialog--' + friend.id + (unlocked ? '' : ' letter-dialog--locked')}
       ref={dialog}
       aria-labelledby="letter-dialog-title"
       onClose={onClose}
@@ -67,33 +91,55 @@ function LetterDialog({ friend, reducedMotion, onClose, onReplay }: {
       }}
     >
       <div className="letter-dialog-controls">
-        {!skip && !reducedMotion && (
+        {unlocked && !skip && !reducedMotion && (
           <button type="button" onClick={() => setSkip(true)} className="letter-text-button">Bỏ qua hiệu ứng</button>
         )}
-        <button type="button" aria-label="Đóng thư" onClick={() => dialog.current?.close()} className="letter-dialog-close" autoFocus>
+        <button type="button" aria-label="Đóng thư" onClick={() => dialog.current?.close()} className="letter-dialog-close">
           <X size={21} aria-hidden="true" />
         </button>
       </div>
-      <article
-        className={'letter-sheet' + (!skip && !reducedMotion ? ' letter-sheet--unfold' : '')}
-        key={replay}
-      >
-        <div className="letter-sheet-delivery">
-          <span className="letter-sheet-eyebrow">Một lá thư nhỏ</span>
-          <span className="letter-sheet-bubu" aria-hidden="true">
-            <Mascot kind="bubu" action="deliver" active={!skip && !reducedMotion} />
-          </span>
+      {!unlocked ? (
+        <form className="letter-unlock" onSubmit={unlock}>
+          <span className="letter-lock-mark"><LockKeyhole size={22} aria-hidden="true" /></span>
+          <h3 id="letter-dialog-title">Dành cho {displayName(friend)}</h3>
+          <label htmlFor="letter-password">Mật khẩu</label>
+          <input
+            ref={passwordInput}
+            id="letter-password"
+            name="letter-password"
+            type="password"
+            required
+            aria-invalid={incorrect}
+            aria-describedby={incorrect ? 'letter-password-error' : undefined}
+            onChange={() => setIncorrect(false)}
+          />
+          {incorrect && <p className="letter-password-error" id="letter-password-error" role="alert">Mật khẩu chưa đúng. Thử lại nhé!</p>}
+          <button type="submit" className="button button-primary letter-unlock-button">
+            <MailOpen size={17} aria-hidden="true" /> Mở thư
+          </button>
+        </form>
+      ) : <>
+        <article
+          className={'letter-sheet' + (!skip && !reducedMotion ? ' letter-sheet--unfold' : '')}
+          key={replay}
+        >
+          <div className="letter-sheet-delivery">
+            <span className="letter-sheet-eyebrow">Một lá thư nhỏ</span>
+            <span className="letter-sheet-bubu" aria-hidden="true">
+              <Mascot kind="bubu" action="deliver" active={!skip && !reducedMotion} />
+            </span>
+          </div>
+          <h3 ref={letterTitle} tabIndex={-1} id="letter-dialog-title">Dành cho {displayName(friend)}</h3>
+          <div className="letter-sheet-body">
+            {friend.letter.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          </div>
+          {celebration.senderSignature && <p className="letter-signature">{celebration.senderSignature}</p>}
+        </article>
+        <div className="letter-dialog-actions">
+          <button type="button" className="letter-text-button" onClick={readAgain}>Đọc lại</button>
+          <button type="button" className="letter-text-button" onClick={() => dialog.current?.close()}>Đóng thư</button>
         </div>
-        <h3 id="letter-dialog-title">Dành cho {displayName(friend)}</h3>
-        <div className="letter-sheet-body">
-          {friend.letter.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        </div>
-        {celebration.senderSignature && <p className="letter-signature">{celebration.senderSignature}</p>}
-      </article>
-      <div className="letter-dialog-actions">
-        <button type="button" className="letter-text-button" onClick={readAgain}>Đọc lại</button>
-        <button type="button" className="letter-text-button" onClick={() => dialog.current?.close()}>Đóng thư</button>
-      </div>
+      </>}
     </dialog>
   )
 }
@@ -104,7 +150,6 @@ export default function LettersScene({ active, reducedMotion, playSound }: Scene
   const interactions = celebration.presentation.enableCharacterInteractions
 
   function openLetter(friend: FriendProfile, button?: HTMLButtonElement) {
-    playSound('paper')
     opener.current = button ?? (document.activeElement instanceof HTMLButtonElement ? document.activeElement : null)
     setSelected(friend)
   }
@@ -133,7 +178,7 @@ export default function LettersScene({ active, reducedMotion, playSound }: Scene
           >
             <EnvelopeIllustration lavender={friend.id === 'lavender'} />
             <span className="letter-recipient">Dành cho {displayName(friend)}</span>
-            <span className="letter-card-action"><MailOpen size={17} aria-hidden="true" /> Mở thư</span>
+            <span className="letter-card-action"><LockKeyhole size={16} aria-hidden="true" /> Mở thư</span>
           </button>
         ))}
       </div>
@@ -172,7 +217,7 @@ export default function LettersScene({ active, reducedMotion, playSound }: Scene
           active={active && !reducedMotion}
         />
       </div>
-      {selected && <LetterDialog friend={selected} reducedMotion={reducedMotion} onClose={closeLetter} onReplay={() => playSound('paper')} />}
+      {selected && <LetterDialog friend={selected} reducedMotion={reducedMotion} onClose={closeLetter} onRead={() => playSound('paper')} />}
     </div>
   )
 }

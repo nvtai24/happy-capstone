@@ -77,12 +77,22 @@
   text-align: left;
 }
 .letter-dialog--lavender { --letter-accent: #635381; border-color: #a28cbc; background: #fbf2ff; }
+.letter-dialog--locked { width: min(26rem, calc(100% - 1.75rem)); }
 .letter-dialog::backdrop { background: rgb(63 42 50 / .58); }
 .letter-dialog-controls, .letter-dialog-actions { display: flex; justify-content: flex-end; align-items: center; gap: .65rem; }
 .letter-dialog-controls { position: sticky; z-index: 2; top: -.75rem; padding: .25rem 0 .65rem; background: inherit; }
 .letter-dialog-close { display: grid; min-width: 2.75rem; min-height: 2.75rem; place-items: center; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: var(--letter-accent); cursor: pointer; }
 .letter-dialog-close:hover, .letter-text-button:hover { background: color-mix(in srgb, var(--letter-accent), transparent 90%); }
 .letter-text-button { min-height: 2.75rem; padding: .2rem .55rem; border: 0; border-radius: .45rem; background: transparent; color: var(--letter-accent); font: 800 .95rem var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.letter-unlock { display: grid; gap: .6rem; padding: .1rem .25rem .65rem; }
+.letter-lock-mark { display: grid; width: 2.7rem; height: 2.7rem; place-items: center; border-radius: 50%; color: var(--letter-accent); background: color-mix(in srgb, var(--letter-accent), transparent 89%); }
+.letter-unlock h3 { color: var(--letter-accent); font: 850 clamp(1.35rem, 5vw, 1.75rem) / 1.2 var(--display); overflow-wrap: anywhere; }
+.letter-unlock label { margin-top: .45rem; font-weight: 800; }
+.letter-unlock input { min-width: 0; min-height: 2.8rem; padding: .4rem .75rem; border: 1px solid #aa897c; border-radius: .6rem; background: #fffdf8; color: var(--ink); font-size: 1rem; }
+.letter-unlock input:focus-visible { outline: 2px solid var(--letter-accent); outline-offset: 2px; }
+.letter-unlock input[aria-invalid="true"] { border-color: #a43a46; }
+.letter-password-error { color: #9e3040; font-size: .9rem; font-weight: 750; }
+.letter-unlock-button { justify-self: start; margin-top: .35rem; }
 .letter-sheet { padding: clamp(1.15rem, 4vw, 1.9rem); border: 1px dashed #ae8b7c; border-radius: .8rem; scroll-margin: 4rem; background: #fffaf0; transform-origin: top; }
 .letter-sheet--unfold { animation: letter-unfold .67s cubic-bezier(.22,.76,.33,1) both; }
 .letter-sheet-delivery { display: flex; align-items: center; justify-content: space-between; min-height: 1.75rem; }

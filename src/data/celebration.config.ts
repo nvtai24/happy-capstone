@@ -69,6 +69,7 @@ export const celebration = {
   finalGroupPlaceholder: '/assets/photos/finale/group-photo.svg',
   celebrationDate: '',
   senderSignature: 'Một người bạn luôn cổ vũ hai cậu',
+  letterPassword: '1',
   postcardHeadline: 'Hai cô gái nhỏ, một cột mốc thật lớn!',
   postcardFooter: 'Made with a little magic and a lot of friendship.',
   audio: { music: '/assets/audio/little-stars-music-box.mp3', effects: effectPaths },

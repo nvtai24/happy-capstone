@@ -37,6 +37,7 @@ try {
     cfg('Biệt danh bạn thứ hai nếu muốn sử dụng', 'friends.1.nickname', 'Cả truyện và thiệp', 'Điền biệt danh cho bạn thứ hai nếu có.'),
     cfg('Lời chúc dành cho bạn nữ thứ nhất', 'friends.0.letter', 'Lời chúc', 'Thay từng chuỗi bằng một đoạn thư tiếng Việt.'),
     cfg('Lời chúc dành cho bạn nữ thứ hai', 'friends.1.letter', 'Lời chúc', 'Viết độc lập với lá thư thứ nhất.'),
+    '- [ ] **Mật khẩu mở thư** · Lời chúc · Sửa ' + code('letterPassword') + ' để đổi mật khẩu chung cho hai lá thư. Giá trị ban đầu là ' + code('1') + '.',
     cfg('Lời chúc chung', 'sharedMessage', 'Ăn mừng và lời chúc', 'Thay bằng lời chúc chung dành cho hai bạn.'),
     cfg('Chữ ký người gửi', 'senderSignature', 'Lời chúc và thiệp', 'Điền tên hoặc cách xưng hô của bạn.'),
     cfg('Ngày chúc mừng nếu muốn hiển thị', 'celebrationDate', 'Kết và thiệp', 'Điền ngày ở định dạng bạn muốn hiển thị.'),

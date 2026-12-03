@@ -22,6 +22,8 @@ npm run preview
 
 Mở [src/data/celebration.config.ts](src/data/celebration.config.ts). Điền `friends[0].name` và `friends[1].name`. Nếu điền `nickname`, giao diện ưu tiên biệt danh. Mỗi phần tử trong `friends[n].letter` là một đoạn của lá thư. Có thể chỉnh `cozyDialogue`, `friends[n].dialogue`, `sharedMessage`, `senderSignature`, `celebrationDate`, `finalMessage` và `postcardHeadline` trong cùng tệp.
 
+Hai lá thư dùng chung mật khẩu ở trường `letterPassword`, mặc định là `'1'`. Đổi trường này rồi build và triển khai lại. Đây là khóa giao diện. Nội dung thư và mật khẩu vẫn nằm trong mã của website tĩnh.
+
 Xem [checklist cá nhân hóa](PERSONALIZATION_CHECKLIST.md) để chuẩn bị trước khi gửi và [danh mục tài nguyên](ASSET_MANIFEST.md) để tra ID, đường dẫn và kích thước. Chạy `npm run docs:generate` để kiểm tra đường dẫn trong danh mục và tạo lại hai tệp theo cấu hình hiện hành.
 
 ## Chọn chế độ xem
