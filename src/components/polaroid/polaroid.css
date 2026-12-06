@@ -1,0 +1,56 @@
+.polaroid-dialog {
+  width: min(34rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 1px solid #d8b5aa;
+  border-radius: 1.1rem;
+  background: #fff9ee;
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem #351b3266;
+  overscroll-behavior: contain;
+}
+
+.polaroid-dialog::backdrop { background: #382733ad; }
+.polaroid-sheet { padding: clamp(.75rem, 3vw, 1.25rem); }
+.polaroid-header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .75rem; }
+.polaroid-header h3 { display: flex; align-items: center; gap: .6rem; color: #843d56; font: 400 clamp(1.5rem, 5vw, 1.9rem) / 1.12 var(--hand); }
+.polaroid-close { color: #843d56; border-color: #debbc2; }
+
+.polaroid-print {
+  position: relative;
+  width: min(100%, clamp(12rem, calc(100dvh - 16rem), 31rem));
+  margin-inline: auto;
+  filter: drop-shadow(0 .3rem .45rem #8c52652b);
+}
+
+.polaroid-viewfinder, .polaroid-artwork, .polaroid-capture { position: absolute; }
+.polaroid-viewfinder { overflow: hidden; background: #f0dfd7; }
+.polaroid-viewfinder video { display: block; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.polaroid-viewfinder video[data-ready="true"] { visibility: visible; }
+.polaroid-viewfinder video[data-mirrored="true"] { transform: scaleX(-1); }
+.polaroid-camera-label {
+  position: absolute;
+  top: .55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .24rem .55rem;
+  border-radius: 2rem;
+  background: #34252dd9;
+  color: #fff9ee;
+  font-size: .74rem;
+  font-weight: 800;
+}
+
+.polaroid-artwork, .polaroid-capture { inset: 0; width: 100%; height: 100%; }
+.polaroid-artwork { pointer-events: none; }
+.polaroid-frame-picker { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem .85rem; margin-top: .85rem; }
+.polaroid-frame-picker .button { padding-inline: .8rem; }
+.polaroid-frame-name { display: inline-flex; align-items: baseline; gap: .35rem; color: #745467; font-size: .9rem; font-weight: 850; }
+.polaroid-frame-name small { font-weight: 700; }
+.polaroid-status { min-height: 1.25rem; margin: .7rem .2rem .65rem; text-align: center; font-size: .88rem; line-height: 1.4; font-weight: 750; }
+.polaroid-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; padding-bottom: .3rem; }
+.polaroid-actions .button { padding-inline: clamp(.6rem, 3vw, 1rem); }
+
+@media (max-width: 340px) {
+  .polaroid-actions .button { gap: .4rem; font-size: .85rem; }
+}

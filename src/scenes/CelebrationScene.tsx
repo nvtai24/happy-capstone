@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Camera, PartyPopper, Music2, X, Flower2, SkipForward } from 'lucide-react'
+import { Camera, PartyPopper, Music2, Flower2, SkipForward } from 'lucide-react'
 import { Character } from '../components/characters/Character'
 import { Mascot } from '../components/mascots/Mascot'
 import { Spark, TheaterArt } from '../components/illustrations/TheaterArt'
+import { PolaroidCamera } from '../components/polaroid/PolaroidCamera'
 import { celebration, displayName } from '../data/celebration.config'
 import type { CSSProperties } from 'react'
 import type { FriendProfile, SceneProps } from '../data/types'
@@ -21,7 +22,7 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
   const [impact, setImpact] = useState(false)
   const [flash, setFlash] = useState(false)
   const [talk, setTalk] = useState('')
-  const dialog = useRef<HTMLDialogElement>(null)
+  const [cameraOpen, setCameraOpen] = useState(false)
   const played = useRef(false)
   const cardTimer = useRef<number | undefined>(undefined)
   const play = useCartoonActions(active, reducedMotion)
@@ -77,10 +78,7 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
     play.play('photo', 'blush', 2400)
     window.clearTimeout(cardTimer.current)
     setFlash(!reducedMotion)
-    cardTimer.current = window.setTimeout(() => {
-      setFlash(false)
-      if (!dialog.current?.open) dialog.current?.showModal()
-    }, reducedMotion ? 0 : 260)
+    cardTimer.current = window.setTimeout(() => setFlash(false), 260)
   }
   function dance() {
     playSound('dance')
@@ -117,7 +115,7 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
       </div>
       {impact && <svg className="high-five-spark" viewBox="0 0 140 120" aria-hidden="true"><Spark x={68} y={59} size={34}/><Spark x={28} y={32} size={11}/><Spark x={114} y={84} size={14}/></svg>}
       <Mascot kind="bubu" active={active && !reducedMotion} className="garden-bubu" action={sequence === 'bouquets' ? 'flowers' : 'hop'}/>
-      <Mascot kind="momo" active={active && !reducedMotion} className="garden-momo" action={sequence === 'snap' || flash ? 'photo' : 'idle'} label="Momo chụp ảnh" onClick={presentation.enableCharacterInteractions ? photo : undefined}/>
+      <Mascot kind="momo" active={active && !reducedMotion} className="garden-momo" action={sequence === 'snap' || flash ? 'photo' : 'idle'} label="Momo chụp ảnh" onClick={presentation.enableCharacterInteractions ? () => setCameraOpen(true) : undefined}/>
       <Mascot kind="mochi" active={active && !reducedMotion} className="garden-mochi" action={sequence === 'jumping' ? 'wake' : 'sleep'}/>
       {talk && <span className="speech garden-speech" role="status">{talk}</span>}
       {flash && <div className="camera-flash" aria-hidden="true"/>}
@@ -131,14 +129,8 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
       }}><SkipForward size={17}/></button>}
       <button className="button button-primary" onClick={() => run(true)}><PartyPopper size={17}/> Ăn mừng thêm lần nữa!</button>
       <button className="button button-quiet" onClick={dance}><Music2 size={17}/> Cho hai bạn nhảy một điệu!</button>
-      <button className="button button-quiet" onClick={photo}><Camera size={17}/> Chụp một tấm kỷ niệm!</button>
+      <button className="button button-quiet" type="button" aria-haspopup="dialog" onClick={() => setCameraOpen(true)}><Camera size={17} aria-hidden="true"/> Chụp một tấm kỷ niệm!</button>
     </div>
-    <dialog className="polaroid-dialog" ref={dialog} aria-labelledby="polaroid-title" onClick={(event) => { if (event.target === dialog.current) dialog.current?.close() }}>
-      <div className="polaroid-sheet">
-        <button className="round-control polaroid-close" aria-label="Đóng ảnh kỷ niệm" onClick={() => dialog.current?.close()}><X size={20}/></button>
-        <div className="polaroid-picture"><TheaterArt garden/><div><Character kind="strawberry" action="blush" outfit="party" active={false}/><Character kind="lavender" action="blush" outfit="party" active={false}/></div></div>
-        <h3 id="polaroid-title">{celebration.postcardHeadline}</h3>
-      </div>
-    </dialog>
+    <PolaroidCamera open={cameraOpen} onClose={() => setCameraOpen(false)} onCapture={photo} />
   </div>
 }

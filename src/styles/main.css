@@ -130,14 +130,6 @@ h1, h2, h3, p, figure { margin: 0; }
 @keyframes balloon-bob { to { translate: 0 -9px; rotate: 6deg; } }
 .camera-flash { position: absolute; inset: 0; background: #fffef6; z-index: 10; animation: camera-flash .27s ease-out both; pointer-events: none; }
 @keyframes camera-flash { to { opacity: 0; } }
-.polaroid-dialog { padding: 0; border: 0; border-radius: 11px; max-width: min(92vw, 550px); width: 100%; background: #fffaf0; color: var(--ink); box-shadow: 0 30px 100px #2b19254d; }
-.polaroid-dialog::backdrop { background: #33202cad; }
-.polaroid-sheet { padding: 20px 20px 17px; }
-.polaroid-close { position: absolute; top: 7px; right: 8px; z-index: 5; }
-.polaroid-picture { position: relative; overflow: hidden; border: 1px solid #c7aa81; aspect-ratio: 5/4; }
-.polaroid-picture > div { position: absolute; inset: 8% 8% 5%; display: flex; justify-content: center; align-items: end; }
-.polaroid-picture > div > * { width: 49%; }
-.polaroid-sheet h3 { text-align: center; font-family: var(--hand); font-size: clamp(1.3rem, 3vw, 2rem); padding-top: 10px; }
 .scene-cozy { background: #f9f1e4; }
 .living-window { width: min(100%, 850px); aspect-ratio: 850 / 440; }
 .living-cast { position: absolute; z-index: 3; inset: 18% 0 21%; display: flex; justify-content: center; gap: 1%; align-items: end; }
