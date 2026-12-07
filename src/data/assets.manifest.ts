@@ -55,7 +55,7 @@ export const assets: AssetEntry[] = [
   {
     id: 'effect-curtain', path: curtainSoundPath, type: 'audio', scene: 'opening',
     ratio: '—', dimensions: 'WAV mono, dưới 1 giây', placeholder: false,
-    instructions: 'Có thể thay tiếng kéo rèm bằng đường dẫn audio.curtain.',
+    instructions: 'Tiếng chuông ngân khi rèm mở. Có thể đổi bằng đường dẫn audio.curtain.',
   },
   {
     id: 'effect-opening', path: openingSoundPath, type: 'audio', scene: 'opening',
