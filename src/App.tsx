@@ -380,6 +380,7 @@ export default function App() {
                         <Scene
                           active={active === id}
                           reducedMotion={reducedMotion}
+                          volume={volume}
                           goTo={goTo}
                           playSound={effects.play}
                         />

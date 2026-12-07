@@ -43,11 +43,18 @@ const effectScenes: Record<SoundCue, AssetEntry['scene']> = {
   sleepy: 'cozy', meow: 'cozy', paper: 'letters', fireworks: 'finale',
 }
 
+export const curtainSoundPath = '/assets/audio/effects/curtain.wav'
+
 export const assets: AssetEntry[] = [
   {
     id: 'little-stars-music-box', path: '/assets/audio/little-stars-music-box.mp3', type: 'audio', scene: 'opening',
     ratio: '—', dimensions: 'Khoảng 13 giây · mono', placeholder: true,
     instructions: 'Đoạn nhạc hộp demo tự tạo. Có thể thay đường dẫn audio.music bằng nhạc của bạn.',
+  },
+  {
+    id: 'effect-curtain', path: curtainSoundPath, type: 'audio', scene: 'opening',
+    ratio: '—', dimensions: 'WAV mono, dưới 1 giây', placeholder: false,
+    instructions: 'Có thể thay tiếng kéo rèm bằng đường dẫn audio.curtain.',
   },
   ...Object.entries(effectPaths).map(([cue, path]): AssetEntry => ({
     id: 'effect-' + cue, path, type: 'audio', scene: effectScenes[cue as SoundCue],

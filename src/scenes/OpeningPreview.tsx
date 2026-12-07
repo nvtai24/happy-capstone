@@ -38,7 +38,10 @@ function PreviewDrape({ side, onAnimationEnd }: {
   </div>
 }
 
-export function OpeningPreview({ onFinish }: { onFinish: () => void }) {
+export function OpeningPreview({ onFinish, onCurtainOpen }: {
+  onFinish: () => void
+  onCurtainOpen: () => void
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -52,7 +55,7 @@ export function OpeningPreview({ onFinish }: { onFinish: () => void }) {
     onFinish()
   }}>
     <div aria-hidden="true">
-      <div className="preview-veil"/>
+      <div className="preview-veil" onAnimationStart={onCurtainOpen}/>
       <PreviewDrape side="left"/>
       <PreviewDrape side="right" onAnimationEnd={(event) => {
         if (event.target === event.currentTarget) onFinish()

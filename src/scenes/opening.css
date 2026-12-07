@@ -20,7 +20,7 @@ html:has(.opening-preview[open]) { overflow: hidden; }
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 50% 51%, #986775, #49334f 64%, #34263d);
-  animation: preview-veil-out 1.56s ease-out both;
+  animation: preview-veil-out .65s .91s ease-out both;
 }
 
 .preview-drape {
@@ -270,8 +270,8 @@ html:has(.opening-preview[open]) { overflow: hidden; }
 }
 
 @keyframes preview-veil-out {
-  0%, 57% { opacity: 1; }
-  100% { opacity: 0; }
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @keyframes preview-paw-tap {

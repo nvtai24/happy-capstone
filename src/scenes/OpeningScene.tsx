@@ -11,7 +11,7 @@ import type { SceneProps } from '../data/types'
 import { useCartoonActions } from '../hooks/useCartoonActions'
 import './opening.css'
 
-export default function OpeningScene({ active, reducedMotion, goTo, playSound }: SceneProps) {
+export default function OpeningScene({ active, reducedMotion, volume, goTo, playSound }: SceneProps) {
   const [previewing, setPreviewing] = useState(() => !reducedMotion && (!location.hash || location.hash === '#opening'))
   const [opening, setOpening] = useState(false)
   const [speech, setSpeech] = useState('')
@@ -21,6 +21,7 @@ export default function OpeningScene({ active, reducedMotion, goTo, playSound }:
   const play = useCartoonActions(active, reducedMotion)
   const arrival = useRef<number | undefined>(undefined)
   const greeting = useRef<number | undefined>(undefined)
+  const curtainAudio = useRef<HTMLAudioElement>(null)
   const taps = useRef(0)
   const interact = celebration.presentation.enableCharacterInteractions
   useEffect(() => {
@@ -49,9 +50,25 @@ export default function OpeningScene({ active, reducedMotion, goTo, playSound }:
   useEffect(() => {
     if (reducedMotion) {
       window.clearTimeout(greeting.current)
-      setPreviewing(false)
+      finishPreview()
     }
   }, [reducedMotion])
+  useEffect(() => {
+    if (curtainAudio.current) curtainAudio.current.volume = volume / 100
+  }, [volume])
+
+  function playCurtainSound() {
+    const audio = curtainAudio.current
+    if (!audio || volume === 0) return
+    audio.currentTime = 0
+    void audio.play().catch(() => {
+      // The full-screen preview can reach this cue before the browser allows playback.
+    })
+  }
+  function finishPreview() {
+    curtainAudio.current?.pause()
+    setPreviewing(false)
+  }
   function track(event: PointerEvent<HTMLDivElement>) {
     if (reducedMotion || event.pointerType === 'touch') return
     const frame = event.currentTarget.getBoundingClientRect()
@@ -72,7 +89,7 @@ export default function OpeningScene({ active, reducedMotion, goTo, playSound }:
     if (opening) return
     window.clearTimeout(greeting.current)
     setPreviewing(false)
-    playSound('spark')
+    playCurtainSound()
     setOpening(true)
     setCatAwake(true)
     setSpeech('')
@@ -83,13 +100,17 @@ export default function OpeningScene({ active, reducedMotion, goTo, playSound }:
   function skip() {
     window.clearTimeout(greeting.current)
     window.clearTimeout(arrival.current)
+    curtainAudio.current?.pause()
     setPreviewing(false)
     setOpening(false)
     goTo('celebration')
   }
   const showPreview = active && previewing && !reducedMotion
   return <div className={`opening-sheet${showPreview ? ' previewing' : ''}`}>
-    {showPreview && <OpeningPreview onFinish={() => setPreviewing(false)}/>}
+    {celebration.presentation.enableAudio && celebration.audio.curtain && (
+      <audio ref={curtainAudio} src={celebration.audio.curtain} preload={showPreview ? 'auto' : 'none'}/>
+    )}
+    {showPreview && <OpeningPreview onFinish={finishPreview} onCurtainOpen={playCurtainSound}/>}
     <div className="hero-shell">
       <div className="opening-copy">
         <span className="edition-label"><Sparkles size={14}/>{celebration.subtitle}</span>

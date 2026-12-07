@@ -1,4 +1,4 @@
-import { effectPaths, initialMemories } from './assets.manifest'
+import { curtainSoundPath, effectPaths, initialMemories } from './assets.manifest'
 import type { FriendProfile, MemoryPhoto, SceneId } from './types'
 
 export const scenes: { id: SceneId; label: string }[] = [
@@ -77,7 +77,7 @@ export const celebration = {
   letterPassword: '1',
   postcardHeadline: 'Hai cô gái nhỏ, một cột mốc thật lớn!',
   postcardFooter: 'Made with a little magic and a lot of friendship.',
-  audio: { music: '/assets/audio/little-stars-music-box.mp3', effects: effectPaths },
+  audio: { music: '/assets/audio/little-stars-music-box.mp3', curtain: curtainSoundPath, effects: effectPaths },
   theme: {
     strawberry: '#FFB7CE', lavender: '#C9B8F4', cream: '#FFF3DF', mint: '#CDEBD9', butter: '#FFE29A',
     peach: '#FFD6BA', sky: '#CBE7FA', line: '#79564B', ink: '#59453F', paper: '#FFFCF8',
