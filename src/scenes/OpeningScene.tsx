@@ -40,7 +40,6 @@ function OpeningPreview({ onFinish }: { onFinish: () => void }) {
         <Spark x={29} y={37} size={12}/><Spark x={130} y={27} size={10}/><Spark x={135} y={82} size={8}/>
       </svg>
     </div>
-    <button type="button" className="preview-skip" onClick={onFinish}><SkipForward size={16} aria-hidden="true"/> Bỏ qua hoạt ảnh</button>
   </dialog>
 }
 

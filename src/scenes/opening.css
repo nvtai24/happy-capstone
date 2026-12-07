@@ -76,26 +76,6 @@ html:has(.opening-preview[open]) { overflow: hidden; }
   animation: preview-sparks .73s .66s ease-out both;
 }
 
-.preview-skip {
-  position: absolute;
-  z-index: 5;
-  right: max(18px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid #a47783;
-  border-radius: 22px;
-  color: #624457;
-  background: #fff4e8;
-  font-size: .85rem;
-  font-weight: 850;
-}
-
-.preview-skip:hover { background: #ffe6e3; }
-
 .previewing #opening-title { animation: opening-title-in .63s 1s ease-out both; }
 
 @keyframes preview-drape-open {
