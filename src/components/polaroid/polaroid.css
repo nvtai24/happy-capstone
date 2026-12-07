@@ -1,3 +1,49 @@
+.polaroid-launcher {
+  position: fixed;
+  z-index: 24;
+  right: var(--polaroid-launcher-right);
+  bottom: var(--polaroid-launcher-bottom);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 2px solid #fff3ea;
+  border-radius: 50%;
+  background: #963d58;
+  box-shadow: 0 .25rem 0 #713047, 0 .55rem 1.35rem #62374a42;
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.polaroid-launcher:hover {
+  transform: translateY(-2px);
+  background: #a34561;
+  box-shadow: 0 .35rem 0 #713047, 0 .65rem 1.4rem #62374a4d;
+}
+
+.polaroid-launcher:active {
+  transform: translateY(2px);
+  box-shadow: 0 .125rem 0 #713047, 0 .35rem .8rem #62374a42;
+}
+
+.polaroid-launcher-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #f6c993;
+  border-radius: 50%;
+  color: #7d354d;
+  background: #ffeab9;
+  box-shadow: inset 0 0 0 2px #fff4d8;
+}
+
+@media (max-width: 480px) {
+  .polaroid-launcher { width: 3rem; height: 3rem; }
+  .polaroid-launcher-icon { width: 2.15rem; height: 2.15rem; }
+  .polaroid-launcher-icon svg { width: 1.125rem; height: 1.125rem; }
+}
+
 .polaroid-dialog {
   width: min(34rem, calc(100% - 1.5rem));
   max-height: calc(100dvh - 1.5rem);

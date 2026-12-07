@@ -13,7 +13,16 @@ a { color: inherit; }
 img, svg { display: block; }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #ae5068; outline-offset: 4px; }
 h1, h2, h3, p, figure { margin: 0; }
-.app-frame { --header: 71px; --green-ink: #384936; --berry: #9e3f5b; --sage: #dce6c9; --soft-paper: #fcf9f1; background: var(--soft-paper); }
+.app-frame {
+  --header: 71px;
+  --green-ink: #384936;
+  --berry: #9e3f5b;
+  --sage: #dce6c9;
+  --soft-paper: #fcf9f1;
+  --polaroid-launcher-right: max(clamp(10px, 2vw, 26px), calc(env(safe-area-inset-right) + 8px));
+  --polaroid-launcher-bottom: max(clamp(11px, 2vw, 24px), calc(env(safe-area-inset-bottom) + 8px));
+  background: var(--soft-paper);
+}
 .skip-to-content { position: fixed; top: 10px; left: 12px; transform: translateY(-170%); z-index: 100; padding: 12px; border-radius: 10px; background: var(--paper); }
 .skip-to-content:focus { transform: translateY(0); }
 .site-header { position: sticky; top: 0; z-index: 20; min-height: var(--header); background: #fcf9f2; border-bottom: 1px solid #dedbc8; }
@@ -142,7 +151,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .living-flower.is-blooming { transform: scale(1.29) rotate(-6deg); }
 .cozy-speech { top: 7%; left: 21%; }
 .cozy-speech.speaker-right { left: auto; right: 21%; }
-.audio-error { position: fixed; z-index: 25; bottom: 16px; right: 16px; display: flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid #d3ba9c; border-radius: 12px; background: #fff8e6; max-width: calc(100% - 32px); }
+.audio-error { position: fixed; z-index: 25; bottom: calc(var(--polaroid-launcher-bottom) + 4.5rem); right: var(--polaroid-launcher-right); display: flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid #d3ba9c; border-radius: 12px; background: #fff8e6; max-width: calc(100% - 32px); }
 .audio-error button { background: transparent; border: 0; color: inherit; padding: 4px; }
 .site-footer { display: flex; justify-content: center; align-items: center; gap: 8px; color: #6d5649; background: #faf1e3; padding: 16px; font-weight: 900; font-size: .84rem; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -166,6 +175,7 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 @media (max-width: 600px) {
   .app-frame { --header: 58px; }
+  .site-footer { padding-bottom: calc(var(--polaroid-launcher-bottom) + 3.75rem); }
   .hero-shell { width: min(calc(100% - 40px), 445px); grid-template-columns: 1fr; gap: 13px; }
   .opening-sheet { padding: 25px 0 52px; align-content: center; }
   .opening-copy { text-align: center; padding: 0; }

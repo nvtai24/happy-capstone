@@ -97,6 +97,15 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
     play.later(2700, () => setTalk(''))
   }
   return <div className="celebration-shell scene-shell">
+    <button
+      className="polaroid-launcher"
+      type="button"
+      aria-label="Chụp ảnh kỷ niệm"
+      aria-haspopup="dialog"
+      onClick={() => setCameraOpen(true)}
+    >
+      <span className="polaroid-launcher-icon" aria-hidden="true"><Camera size={20}/></span>
+    </button>
     <header className="scene-heading">
       <span className="scene-kicker"><PartyPopper size={15}/> YOU DID IT!</span>
       <h2 className="scene-title" id="celebration-title">Chúc mừng <em>hai cô gái!</em></h2>
