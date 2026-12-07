@@ -21,12 +21,13 @@ export default function OpeningScene({ active, reducedMotion, volume, goTo, play
   const play = useCartoonActions(active, reducedMotion)
   const arrival = useRef<number | undefined>(undefined)
   const greeting = useRef<number | undefined>(undefined)
+  const introAudio = useRef<HTMLAudioElement>(null)
   const curtainAudio = useRef<HTMLAudioElement>(null)
   const taps = useRef(0)
   const interact = celebration.presentation.enableCharacterInteractions
   useEffect(() => {
     if (!active) {
-      setPreviewing(false)
+      finishPreview()
       setOpening(false)
       setSpeech('')
       setCatAwake(false)
@@ -54,11 +55,11 @@ export default function OpeningScene({ active, reducedMotion, volume, goTo, play
     }
   }, [reducedMotion])
   useEffect(() => {
+    if (introAudio.current) introAudio.current.volume = volume / 100
     if (curtainAudio.current) curtainAudio.current.volume = volume / 100
   }, [volume])
 
-  function playCurtainSound() {
-    const audio = curtainAudio.current
+  function playOpeningSound(audio: HTMLAudioElement | null) {
     if (!audio || volume === 0) return
     audio.currentTime = 0
     void audio.play().catch(() => {
@@ -66,7 +67,7 @@ export default function OpeningScene({ active, reducedMotion, volume, goTo, play
     })
   }
   function finishPreview() {
-    curtainAudio.current?.pause()
+    introAudio.current?.pause()
     setPreviewing(false)
   }
   function track(event: PointerEvent<HTMLDivElement>) {
@@ -89,7 +90,7 @@ export default function OpeningScene({ active, reducedMotion, volume, goTo, play
     if (opening) return
     window.clearTimeout(greeting.current)
     setPreviewing(false)
-    playCurtainSound()
+    playOpeningSound(curtainAudio.current)
     setOpening(true)
     setCatAwake(true)
     setSpeech('')
@@ -108,9 +109,12 @@ export default function OpeningScene({ active, reducedMotion, volume, goTo, play
   const showPreview = active && previewing && !reducedMotion
   return <div className={`opening-sheet${showPreview ? ' previewing' : ''}`}>
     {celebration.presentation.enableAudio && celebration.audio.curtain && (
-      <audio ref={curtainAudio} src={celebration.audio.curtain} preload={showPreview ? 'auto' : 'none'}/>
+      <audio ref={curtainAudio} src={celebration.audio.curtain} preload="none"/>
     )}
-    {showPreview && <OpeningPreview onFinish={finishPreview} onCurtainOpen={playCurtainSound}/>}
+    {showPreview && celebration.presentation.enableAudio && celebration.audio.opening && (
+      <audio ref={introAudio} src={celebration.audio.opening} preload="auto"/>
+    )}
+    {showPreview && <OpeningPreview onFinish={finishPreview} onStart={() => playOpeningSound(introAudio.current)}/>}
     <div className="hero-shell">
       <div className="opening-copy">
         <span className="edition-label"><Sparkles size={14}/>{celebration.subtitle}</span>

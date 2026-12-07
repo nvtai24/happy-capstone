@@ -4,6 +4,8 @@ import { Heart, Moon } from 'lucide-react'
 import { Flower, Spark, StampArt } from '../components/illustrations/TheaterArt'
 import { MascotArt } from '../components/mascots/MascotArt'
 
+const fireflies = [[13, 41], [23, 66], [32, 30], [40, 72], [46, 28], [57, 38], [65, 67], [73, 33], [81, 57], [91, 43]]
+
 function PreviewDrape({ side, onAnimationEnd }: {
   side: 'left' | 'right'
   onAnimationEnd?: AnimationEventHandler<HTMLDivElement>
@@ -38,9 +40,9 @@ function PreviewDrape({ side, onAnimationEnd }: {
   </div>
 }
 
-export function OpeningPreview({ onFinish, onCurtainOpen }: {
+export function OpeningPreview({ onFinish, onStart }: {
   onFinish: () => void
-  onCurtainOpen: () => void
+  onStart: () => void
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
@@ -55,17 +57,26 @@ export function OpeningPreview({ onFinish, onCurtainOpen }: {
     onFinish()
   }}>
     <div aria-hidden="true">
-      <div className="preview-veil" onAnimationStart={onCurtainOpen}/>
+      <div className="preview-veil"/>
       <PreviewDrape side="left"/>
       <PreviewDrape side="right" onAnimationEnd={(event) => {
         if (event.target === event.currentTarget) onFinish()
       }}/>
+      <div className="preview-fireflies" onAnimationStart={(event) => {
+        if (event.target === event.currentTarget) onStart()
+      }}>
+        {fireflies.map(([left, top], index) => (
+          <span key={left} style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${120 + (index % 4) * 105}ms` }}/>
+        ))}
+      </div>
+      <div className="preview-mochi"><MascotArt kind="mochi" action="wake"/></div>
       <svg className="preview-paw" viewBox="0 0 88 42" fill="none">
         <path d="M3 38Q8 24 30 19L52 10Q54 4 60 4Q65 1 70 5Q76 3 80 8Q87 11 84 18Q81 24 72 25L51 27Q36 36 26 40Z" fill="#f9e6c9" stroke="#88614f" strokeWidth="2" strokeLinejoin="round"/>
         <path d="m59 6 4 5m7-5 3 5m7-2 1 4m-47 7 4 5m3-8 4 5" stroke="#b99173" strokeWidth="1.8" strokeLinecap="round"/>
         <ellipse cx="71" cy="18" rx="6" ry="3.5" transform="rotate(-10 71 18)" fill="#eda6a8"/>
       </svg>
       <div className="preview-glow"/>
+      <div className="preview-tap-ring"/>
       <svg className="preview-burst" viewBox="0 0 620 460" fill="none">
         <g className="preview-trails" stroke="#fff0c6" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 9">
           <path d="M290 221C237 240 200 123 99 137M328 218c55-93 116-84 182-134M328 241c75 7 132 114 235 87M286 240c-77 11-95 105-176 111"/>
@@ -79,6 +90,15 @@ export function OpeningPreview({ onFinish, onCurtainOpen }: {
         <Spark x={434} y={344} size={11} color="#e2d4ff"/>
         <Spark x={110} y={351} size={16} color="#fff4ca"/>
         <Spark x={172} y={253} size={9} color="#ffe6a1"/>
+        <Heart x={133} y={87} size={24} fill="#ffd1e6" stroke="#ad6886" strokeWidth={1.35}/>
+        <Heart x={385} y={81} size={25} fill="#f8c3de" stroke="#ad6886" strokeWidth={1.35}/>
+        <Heart x={481} y={264} size={21} fill="#ffc9d7" stroke="#ad6886" strokeWidth={1.35}/>
+        <Heart x={210} y={312} size={20} fill="#ffd1e6" stroke="#ad6886" strokeWidth={1.35}/>
+        <g strokeLinecap="round" strokeWidth="5">
+          <path d="m77 224 7-8m137-25 5 5m239-79 7-5m-90 211 3 8" stroke="#ffd4e4"/>
+          <path d="m126 279 8 4m112-215 4 8m264 71 9 4m-40 239 5-6" stroke="#dfd7ff"/>
+          <path d="m155 142 6-7m154 206 9 6m243-166 3 7m-387 195 8 1" stroke="#ffebb3"/>
+        </g>
         <circle cx="139" cy="181" r="3.5" fill="#fff4ca"/><circle cx="245" cy="125" r="4" fill="#fff4ca"/>
         <circle cx="548" cy="215" r="5" fill="#fff4ca"/><circle cx="510" cy="287" r="3.5" fill="#fff4ca"/>
         <circle cx="270" cy="383" r="5" fill="#fff4ca"/><circle cx="63" cy="274" r="4" fill="#fff4ca"/>

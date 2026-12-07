@@ -44,6 +44,7 @@ const effectScenes: Record<SoundCue, AssetEntry['scene']> = {
 }
 
 export const curtainSoundPath = '/assets/audio/effects/curtain.wav'
+export const openingSoundPath = '/assets/audio/effects/opening.wav'
 
 export const assets: AssetEntry[] = [
   {
@@ -55,6 +56,11 @@ export const assets: AssetEntry[] = [
     id: 'effect-curtain', path: curtainSoundPath, type: 'audio', scene: 'opening',
     ratio: '—', dimensions: 'WAV mono, dưới 1 giây', placeholder: false,
     instructions: 'Có thể thay tiếng kéo rèm bằng đường dẫn audio.curtain.',
+  },
+  {
+    id: 'effect-opening', path: openingSoundPath, type: 'audio', scene: 'opening',
+    ratio: '—', dimensions: 'WAV mono, khoảng 2 giây', placeholder: false,
+    instructions: 'Âm thanh đồng bộ với hoạt ảnh toàn màn hình. Thay đường dẫn audio.opening để đổi bản phối.',
   },
   ...Object.entries(effectPaths).map(([cue, path]): AssetEntry => ({
     id: 'effect-' + cue, path, type: 'audio', scene: effectScenes[cue as SoundCue],
