@@ -1,47 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { ArrowDown, Sparkles, SkipForward } from 'lucide-react'
 import { div as MotionDiv } from 'motion/react-m'
 import { Character } from '../components/characters/Character'
 import { Mascot } from '../components/mascots/Mascot'
-import { MascotArt } from '../components/mascots/MascotArt'
+import { OpeningPreview } from './OpeningPreview'
 import { Curtains, Flower, Spark, StampArt, TheaterArt } from '../components/illustrations/TheaterArt'
 import { celebration, displayName } from '../data/celebration.config'
 import type { SceneProps } from '../data/types'
 import { useCartoonActions } from '../hooks/useCartoonActions'
 import './opening.css'
-
-function OpeningPreview({ onFinish }: { onFinish: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    dialog.showModal()
-    return () => dialog.close()
-  }, [])
-
-  return <dialog className="opening-preview" ref={dialogRef} aria-label="Hoạt ảnh mở màn" onCancel={(event) => {
-    event.preventDefault()
-    onFinish()
-  }}>
-    <div className="preview-veil" aria-hidden="true"/>
-    <div className="preview-drape preview-drape-left" aria-hidden="true"/>
-    <div className="preview-drape preview-drape-right" aria-hidden="true" onAnimationEnd={(event) => {
-      if (event.target === event.currentTarget) onFinish()
-    }}/>
-    <svg className="preview-paw" viewBox="0 0 88 42" fill="none" aria-hidden="true">
-      <path d="M3 38Q8 24 30 19L52 10Q54 4 60 4Q65 1 70 5Q76 3 80 8Q87 11 84 18Q81 24 72 25L51 27Q36 36 26 40Z" fill="#f9e6c9" stroke="#88614f" strokeWidth="2" strokeLinejoin="round"/>
-      <path d="m59 6 4 5m7-5 3 5m7-2 1 4m-47 7 4 5m3-8 4 5" stroke="#b99173" strokeWidth="1.8" strokeLinecap="round"/>
-      <ellipse cx="71" cy="18" rx="6" ry="3.5" transform="rotate(-10 71 18)" fill="#eda6a8"/>
-    </svg>
-    <div className="preview-star" aria-hidden="true">
-      <MascotArt kind="pipi"/>
-      <svg className="preview-sparks" viewBox="0 0 160 145" aria-hidden="true">
-        <Spark x={29} y={37} size={12}/><Spark x={130} y={27} size={10}/><Spark x={135} y={82} size={8}/>
-      </svg>
-    </div>
-  </dialog>
-}
 
 export default function OpeningScene({ active, reducedMotion, goTo, playSound }: SceneProps) {
   const [previewing, setPreviewing] = useState(() => !reducedMotion && (!location.hash || location.hash === '#opening'))
@@ -67,7 +35,7 @@ export default function OpeningScene({ active, reducedMotion, goTo, playSound }:
       greeting.current = window.setTimeout(() => {
         setCatAwake(true)
         play.play('wave', 'wave')
-      }, 1220)
+      }, 1370)
     } else {
       play.play('wave', 'blush')
     }
