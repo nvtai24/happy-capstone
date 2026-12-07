@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Camera, PartyPopper, Music2, Flower2, SkipForward } from 'lucide-react'
+import { Camera, PartyPopper, Music2, Flower2, Heart, SkipForward } from 'lucide-react'
 import { Character } from '../components/characters/Character'
 import { Mascot } from '../components/mascots/Mascot'
 import { Spark, TheaterArt } from '../components/illustrations/TheaterArt'
@@ -22,6 +22,7 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
   const [impact, setImpact] = useState(false)
   const [flash, setFlash] = useState(false)
   const [talk, setTalk] = useState('')
+  const [heartBurst, setHeartBurst] = useState<number | null>(null)
   const [cameraOpen, setCameraOpen] = useState(false)
   const played = useRef(false)
   const cardTimer = useRef<number | undefined>(undefined)
@@ -62,6 +63,8 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
       setSequence('idle')
       setImpact(false)
       setFlash(false)
+      setHeartBurst(null)
+      setTalk('')
       return
     }
     if (!played.current) {
@@ -70,6 +73,11 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
     }
     return () => window.clearTimeout(cardTimer.current)
   }, [active])
+  useEffect(() => {
+    if (heartBurst === null) return
+    const timer = window.setTimeout(() => setHeartBurst(null), 1450)
+    return () => window.clearTimeout(timer)
+  }, [heartBurst])
   function photo() {
     playSound('shutter')
     setSequence('idle')
@@ -86,6 +94,15 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
     setImpact(false)
     setTalk('')
     play.play('dance', 'dance', 2600)
+  }
+  function sendHearts() {
+    playSound('spark')
+    setSequence('idle')
+    setImpact(false)
+    setHeartBurst((burst) => (burst ?? 0) + 1)
+    setTalk('Tụi mình nhận được tim rồi!')
+    play.play('blush', 'blush', 1450)
+    play.later(2000, () => setTalk(''))
   }
   function say(index: number) {
     playSound('pop')
@@ -123,13 +140,22 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
         </div>)}
       </div>
       {impact && <svg className="high-five-spark" viewBox="0 0 140 120" aria-hidden="true"><Spark x={68} y={59} size={34}/><Spark x={28} y={32} size={11}/><Spark x={114} y={84} size={14}/></svg>}
+      {heartBurst !== null && (
+        <svg key={heartBurst} className="garden-hearts" data-animate={!reducedMotion} viewBox="0 0 240 104" aria-hidden="true">
+          <Heart x={18} y={58} size={29} fill="#f6aac0"/>
+          <Heart x={59} y={29} size={25} fill="#d8b9ec"/>
+          <Heart x={101} y={49} size={38} fill="#f59ab8"/>
+          <Heart x={155} y={21} size={24} fill="#ffdea5"/>
+          <Heart x={191} y={56} size={31} fill="#efb1dd"/>
+        </svg>
+      )}
       <Mascot kind="bubu" active={active && !reducedMotion} className="garden-bubu" action={sequence === 'bouquets' ? 'flowers' : 'hop'}/>
       <Mascot kind="momo" active={active && !reducedMotion} className="garden-momo" action={sequence === 'snap' || flash ? 'photo' : 'idle'} label="Momo chụp ảnh" onClick={presentation.enableCharacterInteractions ? () => setCameraOpen(true) : undefined}/>
       <Mascot kind="mochi" active={active && !reducedMotion} className="garden-mochi" action={sequence === 'jumping' ? 'wake' : 'sleep'}/>
       {talk && <span className="speech garden-speech" role="status">{talk}</span>}
       {flash && <div className="camera-flash" aria-hidden="true"/>}
     </div>
-        <div className="scene-buttons">
+    <div className="scene-buttons">
       {['running', 'meeting', 'snap', 'jumping'].includes(sequence) && <button className="round-control celebration-skip" title="Bỏ qua đoạn hoạt hình" aria-label="Bỏ qua đoạn hoạt hình" onClick={() => {
         play.clear()
         play.pose('flowers')
@@ -138,7 +164,7 @@ export default function CelebrationScene({ active, reducedMotion, playSound }: S
       }}><SkipForward size={17}/></button>}
       <button className="button button-primary" onClick={() => run(true)}><PartyPopper size={17}/> Ăn mừng thêm lần nữa!</button>
       <button className="button button-quiet" onClick={dance}><Music2 size={17}/> Cho hai bạn nhảy một điệu!</button>
-      <button className="button button-quiet" type="button" aria-haspopup="dialog" onClick={() => setCameraOpen(true)}><Camera size={17} aria-hidden="true"/> Chụp một tấm kỷ niệm!</button>
+      <button className="button button-quiet" type="button" onClick={sendHearts}><Heart size={17} fill={heartBurst !== null ? 'currentColor' : 'none'} aria-hidden="true"/> Gửi tim cho hai bạn!</button>
     </div>
     <PolaroidCamera open={cameraOpen} onClose={() => setCameraOpen(false)} onCapture={photo} />
   </div>
