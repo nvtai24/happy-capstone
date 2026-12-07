@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import type { SoundCue } from '../data/types'
 
 interface EffectPlayer {
@@ -8,61 +8,78 @@ interface EffectPlayer {
   source?: AudioBufferSourceNode
 }
 
-export function useSoundEffects(paths: Partial<Record<SoundCue, string>>, volume: number, onError: () => void) {
-  const [on, setOn] = useState(false)
-  const enabled = useRef(false)
+export function useSoundEffects(
+  paths: Partial<Record<SoundCue, string>>,
+  enabled: boolean,
+  volume: number,
+  onError: () => void,
+) {
+  const settings = useRef({ enabled, volume })
   const player = useRef<EffectPlayer | null>(null)
   const request = useRef(0)
+  const audible = enabled && volume > 0
 
-  useEffect(() => {
-    if (player.current) player.current.volume.gain.value = volume / 100 * .65
-  }, [volume])
+  useLayoutEffect(() => {
+    settings.current = { enabled, volume }
+    const current = player.current
+    if (!current) return
+    current.volume.gain.value = volume / 100 * .65
+    if (!audible) {
+      request.current += 1
+      current.source?.stop()
+    }
+  }, [audible, enabled, volume])
 
   useEffect(() => () => {
     const current = player.current
-    enabled.current = false
     request.current += 1
     player.current = null
     void current?.context.close().catch(() => {})
   }, [])
 
-  function toggle() {
-    if (enabled.current) {
-      enabled.current = false
-      request.current += 1
-      player.current?.source?.stop()
-      setOn(false)
-      return
+  const getPlayer = useCallback(() => {
+    if (!player.current) {
+      const context = new AudioContext()
+      const gain = context.createGain()
+      gain.gain.value = settings.current.volume / 100 * .65
+      gain.connect(context.destination)
+      player.current = { context, volume: gain, sounds: new Map() }
     }
-    try {
-      if (!player.current) {
-        const context = new AudioContext()
-        const gain = context.createGain()
-        gain.gain.value = volume / 100 * .65
-        gain.connect(context.destination)
-        player.current = { context, volume: gain, sounds: new Map() }
+    return player.current
+  }, [])
+
+  useEffect(() => {
+    if (!audible || player.current?.context.state === 'running') return
+
+    function stopListening() {
+      window.removeEventListener('click', unlock, true)
+      window.removeEventListener('keydown', unlock, true)
+    }
+
+    function unlock() {
+      try {
+        const { context } = getPlayer()
+        if (context.state === 'running') stopListening()
+        else void context.resume().then(stopListening).catch(() => {})
+      } catch {
+        stopListening()
       }
-      enabled.current = true
-      setOn(true)
-      const id = request.current
-      void player.current.context.resume().catch(() => {
-        if (!enabled.current || request.current !== id) return
-        enabled.current = false
-        setOn(false)
-        onError()
-      })
-    } catch {
-      onError()
     }
-  }
+
+    window.addEventListener('click', unlock, true)
+    window.addEventListener('keydown', unlock, true)
+    return stopListening
+  }, [audible, getPlayer])
 
   async function play(cue: SoundCue) {
-    const current = player.current
     const path = paths[cue]
-    if (!enabled.current || !current || !path) return
+    if (!settings.current.enabled || settings.current.volume === 0 || !path) return
     const id = ++request.current
-    const { context, sounds } = current
+    let current: EffectPlayer | undefined
     try {
+      current = getPlayer()
+      const { context, sounds } = current
+      const ready = context.state === 'running' ? undefined : context.resume()
       let sound = sounds.get(path)
       if (!sound) {
         sound = fetch(path).then((response) => {
@@ -71,24 +88,24 @@ export function useSoundEffects(paths: Partial<Record<SoundCue, string>>, volume
         }).then((bytes) => context.decodeAudioData(bytes))
         sounds.set(path, sound)
       }
-      const buffer = await sound
-      if (context.state === 'suspended' && enabled.current && id === request.current) await context.resume()
-      if (!enabled.current || id !== request.current) return
+      const [buffer] = await Promise.all([sound, ready])
+      if (id !== request.current) return
       current.source?.stop()
       const source = context.createBufferSource()
       source.buffer = buffer
       source.connect(current.volume)
+      const playback = current
       source.onended = () => {
         source.disconnect()
-        if (current.source === source) current.source = undefined
+        if (playback.source === source) playback.source = undefined
       }
       current.source = source
       source.start()
     } catch {
-      sounds.delete(path)
-      if (enabled.current && id === request.current) onError()
+      current?.sounds.delete(path)
+      if (id === request.current) onError()
     }
   }
 
-  return { on, toggle, play }
+  return { play }
 }

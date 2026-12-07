@@ -31,6 +31,7 @@ export type SoundCue = 'spark' | 'pop' | 'jump' | 'dance' | 'shutter' | 'clap' |
 export interface SceneProps {
   active: boolean
   reducedMotion: boolean
+  effectsEnabled: boolean
   volume: number
   goTo: (scene: SceneId) => void
   playSound: (cue: SoundCue) => void

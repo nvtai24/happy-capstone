@@ -11,7 +11,7 @@ import type { SceneProps } from '../data/types'
 import { useCartoonActions } from '../hooks/useCartoonActions'
 import './opening.css'
 
-export default function OpeningScene({ active, reducedMotion, volume, goTo, playSound }: SceneProps) {
+export default function OpeningScene({ active, reducedMotion, effectsEnabled, volume, goTo, playSound }: SceneProps) {
   const [previewing, setPreviewing] = useState(() => !reducedMotion && (!location.hash || location.hash === '#opening'))
   const [opening, setOpening] = useState(false)
   const [speech, setSpeech] = useState('')
@@ -58,9 +58,14 @@ export default function OpeningScene({ active, reducedMotion, volume, goTo, play
     if (introAudio.current) introAudio.current.volume = volume / 100
     if (curtainAudio.current) curtainAudio.current.volume = volume / 100
   }, [volume])
+  useEffect(() => {
+    if (effectsEnabled) return
+    introAudio.current?.pause()
+    curtainAudio.current?.pause()
+  }, [effectsEnabled])
 
   function playOpeningSound(audio: HTMLAudioElement | null) {
-    if (!audio || volume === 0) return
+    if (!audio || !effectsEnabled || volume === 0) return
     audio.currentTime = 0
     void audio.play().catch(() => {
       // The full-screen preview can reach this cue before the browser allows playback.
@@ -112,7 +117,7 @@ export default function OpeningScene({ active, reducedMotion, volume, goTo, play
       <audio ref={curtainAudio} src={celebration.audio.curtain} preload="none"/>
     )}
     {showPreview && celebration.presentation.enableAudio && celebration.audio.opening && (
-      <audio ref={introAudio} src={celebration.audio.opening} preload="auto"/>
+      <audio ref={introAudio} src={celebration.audio.opening} preload={effectsEnabled ? 'auto' : 'none'}/>
     )}
     {showPreview && <OpeningPreview onFinish={finishPreview} onStart={() => playOpeningSound(introAudio.current)}/>}
     <div className="hero-shell">

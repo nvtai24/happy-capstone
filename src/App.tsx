@@ -94,7 +94,12 @@ export default function App() {
   const [motionOff, setMotionOff] = useState(
     () => readPreference("motion-off") === "true",
   );
-  const [audioOn, setAudioOn] = useState(false);
+  const [musicOn, setMusicOn] = useState(
+    () => readPreference("music-on") !== "false",
+  );
+  const [effectsOn, setEffectsOn] = useState(
+    () => readPreference("effects-on") !== "false",
+  );
   const [audioError, setAudioError] = useState(false);
   const [volume, setVolume] = useState(() => {
     const saved = readPreference("volume");
@@ -109,10 +114,17 @@ export default function App() {
   const reducedMotion = systemReduced || motionOff;
   const flags = celebration.presentation;
   const hasMusic = flags.enableAudio && celebration.audio.music;
-  const hasEffects =
+  const hasSceneEffects =
     flags.enableAudio && Object.values(celebration.audio.effects).some(Boolean);
-  const effects = useSoundEffects(celebration.audio.effects, volume, () =>
-    setAudioError(true),
+  const hasEffects = hasSceneEffects || Boolean(
+    flags.enableAudio && (celebration.audio.opening || celebration.audio.curtain),
+  );
+  const canPlayMusic = Boolean(hasMusic && musicOn && volume > 0);
+  const effects = useSoundEffects(
+    celebration.audio.effects,
+    hasSceneEffects && effectsOn,
+    volume,
+    () => setAudioError(true),
   );
 
   useEffect(() => {
@@ -215,23 +227,55 @@ export default function App() {
     if (audio.current) audio.current.volume = volume / 100;
   }, [volume]);
 
-  async function toggleAudio() {
+  useEffect(() => {
     const player = audio.current;
-    if (!player) return;
-    if (!player.paused) {
+    if (!player || !canPlayMusic) return;
+    let cancelled = false;
+
+    function stopListening() {
+      window.removeEventListener("click", retryPlayback, true);
+      window.removeEventListener("keydown", retryPlayback, true);
+    }
+
+    async function startPlayback(element: HTMLAudioElement) {
+      try {
+        await element.play();
+        if (!cancelled) stopListening();
+      } catch (error) {
+        if (cancelled || (error instanceof DOMException && error.name === "NotAllowedError")) return;
+        stopListening();
+        setAudioError(true);
+      }
+    }
+
+    function retryPlayback() {
+      if (player) void startPlayback(player);
+    }
+
+    window.addEventListener("click", retryPlayback, true);
+    window.addEventListener("keydown", retryPlayback, true);
+    void startPlayback(player);
+    return () => {
+      cancelled = true;
+      stopListening();
       player.pause();
-      setAudioOn(false);
-      return;
+    };
+  }, [canPlayMusic]);
+
+  function toggleMusic() {
+    const next = !musicOn;
+    setMusicOn(next);
+    savePreference("music-on", next);
+    if (next && volume > 0) {
+      // Try within the click handler for browsers that require a direct gesture.
+      void audio.current?.play().catch(() => {});
     }
-    try {
-      player.volume = volume / 100;
-      await player.play();
-      setAudioOn(true);
-      setAudioError(false);
-    } catch {
-      setAudioOn(false);
-      setAudioError(true);
-    }
+  }
+
+  function toggleEffects() {
+    const next = !effectsOn;
+    setEffectsOn(next);
+    savePreference("effects-on", next);
   }
 
   useEffect(() => {
@@ -307,12 +351,12 @@ export default function App() {
                   <AudioControls
                     music={
                       hasMusic
-                        ? { on: audioOn, toggle: () => void toggleAudio() }
+                        ? { on: musicOn, toggle: toggleMusic }
                         : undefined
                     }
                     effects={
                       hasEffects
-                        ? { on: effects.on, toggle: effects.toggle }
+                        ? { on: effectsOn, toggle: toggleEffects }
                         : undefined
                     }
                     volume={volume}
@@ -380,6 +424,7 @@ export default function App() {
                         <Scene
                           active={active === id}
                           reducedMotion={reducedMotion}
+                          effectsEnabled={hasEffects && effectsOn}
                           volume={volume}
                           goTo={goTo}
                           playSound={effects.play}
